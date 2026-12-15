@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FuckAAC</string>
+    <string name="sbc">SBC</string>
+    <string name="ldac">LDAC</string>
+    <string name="switch_description">Códec preferido</string>
+    <string name="add">Añadir auriculares</string>
+    <string name="none_connected">No hay auriculares conectados</string>
+    <string name="in_use">En uso: %1$s</string>
+    <string name="applying">Cambiando el códec…</string>
+    <string name="codec_unknown">Códec desconocido</string>
+    <string name="not_linked">Sin añadir: FuckAAC no puede cambiar su códec</string>
+    <string name="need_permission">FuckAAC necesita el permiso «Dispositivos cercanos». Actívalo en los ajustes de la app.</string>
+    <string name="unsupported">Esta versión de Android no permite que FuckAAC cambie el códec.</string>
+    <string name="nothing_to_add">No quedan auriculares por añadir. Emparéjalos antes en los ajustes de Bluetooth.</string>
+    <string name="link_failed">No se han podido añadir: %1$s</string>
+    <string name="channel">Cambio de códec</string>
+    <string name="fell_back">LDAC no está disponible. Se usa SBC.</string>
+    <string name="failed">No se ha podido cambiar a %1$s.</string>
+</resources>
