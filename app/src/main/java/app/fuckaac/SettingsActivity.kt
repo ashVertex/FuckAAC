@@ -499,12 +499,30 @@ class SettingsActivity : Activity() {
      */
     private fun accentRow(below: Switch): LinearLayout {
         val name = Accent.name(this)
-        // Dónde queda la bolita del interruptor encendido, medido desde su borde derecho.
-        val track = Rect().also { below.trackDrawable?.getPadding(it) }
-        val thumbPadding = Rect().also { below.thumbDrawable?.getPadding(it) }
-        val thumb = (below.thumbDrawable?.intrinsicWidth ?: 0) - thumbPadding.left - thumbPadding.right
-        val size = thumb.takeIf { it in dp(14)..dp(28) } ?: dp(20)
-        val center = below.paddingEnd + track.right + (if (thumb > 0) thumb else size) / 2
+        val size = dp(20) // Lo que se ve de la bolita del interruptor, sin su sombra.
+        val dot = View(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Accent.color(this@SettingsActivity))
+            }
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            // Oculta hasta saber dónde va, para que no se la vea saltar.
+            visibility = View.INVISIBLE
+        }
+        // Tras el primer dibujado el interruptor ya sabe dónde pinta su bolita: se copia esa columna.
+        below.post {
+            val thumb = below.thumbDrawable?.bounds ?: Rect()
+            val track = below.trackDrawable?.bounds ?: Rect()
+            if (!thumb.isEmpty) {
+                // Apagado, la bolita está a la izquierda: su sitio encendido es el simétrico.
+                val center = if (below.isChecked) thumb.centerX()
+                else track.right - (thumb.centerX() - track.left)
+                dot.layoutParams = (dot.layoutParams as LinearLayout.LayoutParams).apply {
+                    marginEnd = (below.width - center - size / 2).coerceAtLeast(0)
+                }
+            }
+            dot.visibility = View.VISIBLE
+        }
         return LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
             minimumHeight = dp(60)
@@ -522,16 +540,7 @@ class SettingsActivity : Activity() {
                 setTextColor(Accent.color(this@SettingsActivity))
                 setPadding(dp(16), 0, dp(12), 0)
             })
-            addView(
-                View(this@SettingsActivity).apply {
-                    background = GradientDrawable().apply {
-                        shape = GradientDrawable.OVAL
-                        setColor(Accent.color(this@SettingsActivity))
-                    }
-                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                },
-                LinearLayout.LayoutParams(size, size).apply { marginEnd = (center - size / 2).coerceAtLeast(0) },
-            )
+            addView(dot, LinearLayout.LayoutParams(size, size).apply { marginEnd = dp(12) })
             setOnClickListener { showAccentSheet() }
         }
     }

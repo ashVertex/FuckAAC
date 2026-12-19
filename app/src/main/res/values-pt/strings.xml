@@ -76,8 +76,8 @@
     <string name="use_general">Geral (%1$s)</string>
     <string name="general">Geral</string>
     <string name="credits_forever">Para sempre. Feito por %1$s</string>
-    <string name="main_no_permission">Falta a permissão de Bluetooth</string>
-    <string name="main_no_device">Nenhum dispositivo Bluetooth ligado</string>
+    <string name="main_no_permission">Sem permissão de Bluetooth</string>
+    <string name="main_no_device">Sem dispositivo Bluetooth</string>
     <string name="accent_custom">Personalizada</string>
     <string name="accent_custom_title">Cor personalizada</string>
     <string name="accent_code">Código da cor</string>

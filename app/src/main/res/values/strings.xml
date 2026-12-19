@@ -80,8 +80,8 @@
     <string name="use_general">General (%1$s)</string>
     <string name="general">General</string>
     <string name="credits_forever">Forever. Made by %1$s</string>
-    <string name="main_no_permission">Bluetooth permission missing</string>
-    <string name="main_no_device">No Bluetooth device connected</string>
+    <string name="main_no_permission">Bluetooth permission needed</string>
+    <string name="main_no_device">No Bluetooth device</string>
     <string name="accent_custom">Custom</string>
     <string name="accent_custom_title">Custom color</string>
     <string name="accent_code">Color code</string>

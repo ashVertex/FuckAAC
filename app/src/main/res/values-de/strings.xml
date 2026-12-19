@@ -77,7 +77,7 @@
     <string name="general">Allgemein</string>
     <string name="credits_forever">Für immer. Gemacht von %1$s</string>
     <string name="main_no_permission">Bluetooth-Berechtigung fehlt</string>
-    <string name="main_no_device">Kein Bluetooth-Gerät verbunden</string>
+    <string name="main_no_device">Kein Bluetooth-Gerät</string>
     <string name="accent_custom">Eigene</string>
     <string name="accent_custom_title">Eigene Farbe</string>
     <string name="accent_code">Farbcode</string>
