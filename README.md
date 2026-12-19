@@ -48,7 +48,7 @@
 
 **FuckAAC** nació de una necesidad: encontrar una alternativa simple y eficaz a AAC, el códec que Android **siempre** pone por defecto aunque lo cambies desde las opciones de desarrollador (al desconectar y volver a conectar el dispositivo Bluetooth siempre vuelve a AAC). Me ha dado problemas en todos los altavoces y auriculares Bluetooth que he tenido: artefactos, una compresión alta en los agudos y un sonido que acaba pareciendo un MP3 de 128 kbps.
 
-Es **sencilla** porque lo importante cabe en una pantalla: un botón grande, un mensaje claro y, si quieres más, unos ajustes ordenados en tarjetas. Tiene un **diseño moderno**: tema oscuro pensado para el móvil, tipografía Space Grotesk, animaciones que acompañan cada toque, respuesta háptica, hojas que se cierran deslizando y siete colores de acento o uno personalizado. Y **hace lo que promete**: después de pedir el cambio, comprueba que el códec se ha aplicado realmente; si los auriculares no lo aceptan, vuelve a SBC y avisa en lugar de fallar en silencio.
+Es **sencilla** porque lo importante cabe en una pantalla: un botón grande y un mensaje claro. Tiene un **diseño moderno**: tema oscuro pensado para pantallas OLED, tipografía Space Grotesk, animaciones que acompañan cada toque, respuesta háptica y siete colores de acento o uno personalizado. Y **hace lo que promete**: después de pedir el cambio, comprueba que el códec se ha aplicado realmente; si los auriculares no lo aceptan, vuelve a SBC y avisa en lugar de fallar en silencio.
 
 Todo eso **gratis, sin anuncios y para siempre**. FuckAAC no tiene versión de pago, no lleva rastreadores, no usa librerías de terceros y no pide permiso para acceder a internet.
 
@@ -173,7 +173,7 @@ conectas los auriculares
       <td align="center">
         <a href="https://github.com/ashVertex/FuckAAC/releases/latest"><img src="https://img.shields.io/badge/Descargar-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Descargar" /></a>
         <br />
-        <sub>Descarga la última versión desde Releases. Android te pedirá permiso para instalarla. También se puede compilar a partir del código fuente.</sub>
+        <sub>Descarga la última versión desde Releases. También se puede compilar a partir del código fuente.</sub>
       </td>
     </tr>
   </tbody>
