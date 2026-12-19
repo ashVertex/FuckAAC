@@ -9,7 +9,7 @@
   <p align="center">
     <strong>Tus auriculares, con el códec que tú elijas. Siempre.</strong>
     <br />
-    <em>Cada vez que conectas unos auriculares Bluetooth, Android decide el códec por ti, y muchas veces elige AAC. FuckAAC lo cambia al instante por el que tú quieras: SBC, LDAC, aptX… con un botón y sin tener que abrir nada más.</em>
+    <em>Cada vez que conectas unos auriculares Bluetooth, Android decide el códec por ti, y siempre elige AAC. FuckAAC lo cambia al instante por el que tú quieras: SBC, LDAC, aptX… con un botón y sin tener que hacer nada más.</em>
   </p>
 
   <p align="center">
