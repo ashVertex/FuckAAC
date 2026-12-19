@@ -16,7 +16,7 @@ object Notifier {
 
     /** Avisa si el códec elegido no se ha aplicado; si todo va bien, retira el aviso. */
     fun report(context: Context, device: BluetoothDevice, outcome: Outcome) {
-        val codec = codecName(Settings.codec(context))
+        val codec = codecName(Settings.codecFor(context, device.address))
         val text = when (outcome) {
             Outcome.APPLIED -> return cancel(context, device)
             Outcome.FELL_BACK -> context.getString(R.string.fell_back, codec)

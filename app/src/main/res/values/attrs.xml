@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color de acento elegido en los ajustes; cada tema Accent.* le da un valor. -->
+    <attr name="accent" format="color" />
+    <attr name="accentGlow" format="color" />
+</resources>

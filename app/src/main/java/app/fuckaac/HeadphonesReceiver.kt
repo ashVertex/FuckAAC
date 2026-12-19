@@ -31,7 +31,10 @@ class HeadphonesReceiver : BroadcastReceiver() {
                 val outcome = CodecSwitcher.withA2dp(app) { CodecSwitcher.apply(app, it, device) }
                     ?: Outcome.FAILED
                 Log.i(TAG, "Al conectar: $outcome")
-                Notifier.report(app, device, outcome)
+                // El aviso de dispositivo nuevo se puede desactivar en Ajustes > Aplicación.
+                if (outcome != Outcome.NOT_LINKED || Settings.notifyNew(app)) {
+                    Notifier.report(app, device, outcome)
+                }
             } catch (e: RuntimeException) {
                 Log.e(TAG, "Error al cambiar el códec", e)
             } finally {

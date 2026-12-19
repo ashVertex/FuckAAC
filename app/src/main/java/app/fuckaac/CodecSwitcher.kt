@@ -82,15 +82,20 @@ object CodecSwitcher {
     /** Aplica el códec elegido; si no se puede, recurre a SBC. */
     fun apply(context: Context, a2dp: BluetoothA2dp, device: BluetoothDevice): Outcome {
         if (!isLinked(context, device)) return Outcome.NOT_LINKED
-        val target = Settings.codec(context)
-        val ldac = Settings.ldac(context)
-        return when {
+        val target = Settings.codecFor(context, device.address)
+        val ldac = Settings.ldacFor(context, device.address)
+        val outcome = when {
             switchTo(a2dp, device, target, ldac) -> Outcome.APPLIED
             target != BluetoothCodecConfig.SOURCE_CODEC_TYPE_SBC &&
                 switchTo(a2dp, device, BluetoothCodecConfig.SOURCE_CODEC_TYPE_SBC, ldac) ->
                 Outcome.FELL_BACK
             else -> Outcome.FAILED
         }
+        // Tras el intento la lista de códecs ya está completa: se recuerda para configurarlo sin conexión.
+        status(a2dp, device)?.codecsSelectableCapabilities?.map { it.codecType }?.toSet()
+            ?.takeIf { it.isNotEmpty() }
+            ?.let { Settings.setDeviceCodecs(context, device.address, it) }
+        return outcome
     }
 
     /** Aplica el códec a todos los auriculares conectados, en segundo plano. */
@@ -127,9 +132,14 @@ object CodecSwitcher {
 
     /** Bloquea: llámalo desde [worker]. */
     fun support(context: Context, a2dp: BluetoothA2dp): Support {
-        val statuses = a2dp.connectedDevices
-            .filter { isLinked(context, it) }
-            .mapNotNull { status(a2dp, it) }
+        val linked = a2dp.connectedDevices.filter { isLinked(context, it) }
+        val statuses = linked.mapNotNull { device ->
+            status(a2dp, device)?.also { status ->
+                // Se recuerda qué ofrece cada dispositivo, para configurarlo aunque no esté conectado.
+                val offered = status.codecsSelectableCapabilities.map { it.codecType }.toSet()
+                if (offered.isNotEmpty()) Settings.setDeviceCodecs(context, device.address, offered)
+            }
+        }
         val local = statuses.flatMap { s -> s.codecsLocalCapabilities.map { it.codecType } }.toSet()
         if (local.isNotEmpty()) Settings.setPhoneCodecs(context, local)
         val phone = local.ifEmpty { null } ?: Settings.phoneCodecs(context) ?: supportedByPhone(a2dp)
@@ -278,5 +288,5 @@ fun codecName(type: Int): String = when (type) {
     BluetoothCodecConfig.SOURCE_CODEC_TYPE_LC3 -> "LC3"
     BluetoothCodecConfig.SOURCE_CODEC_TYPE_OPUS -> "Opus"
     8 -> "Samsung SSC" // Samsung Seamless Codec, fuera de la API pública.
-    else -> "códec $type"
+    else -> "Codec $type"
 }

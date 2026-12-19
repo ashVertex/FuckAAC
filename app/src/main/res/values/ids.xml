@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Acciones de TalkBack en las listas que se reordenan y se borran deslizando. -->
+    <item name="action_delete" type="id" />
+    <item name="action_move_up" type="id" />
+    <item name="action_move_down" type="id" />
+</resources>

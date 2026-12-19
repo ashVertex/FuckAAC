@@ -2,59 +2,36 @@ package app.fuckaac
 
 import android.content.Context
 import android.os.VibrationEffect
-import android.os.VibrationEffect.Composition
 import android.os.VibratorManager
 
-/** Vibración del botón de encendido, con la intensidad elegida en los ajustes. */
+/**
+ * Vibración del botón de encendido. La fuerza va de 0 (desactivada) a 100.
+ * Sube la intensidad y también la duración del golpe: así el máximo se nota de verdad,
+ * aunque el motor del móvil tenga poco margen de intensidad.
+ */
 object Haptics {
-    const val OFF = 0
-    const val SOFT = 1
-    const val NORMAL = 2
-    const val STRONG = 3
+    const val DEFAULT = 35
 
-    val LEVELS = intArrayOf(OFF, SOFT, NORMAL, STRONG)
-
-    fun name(level: Int): Int = when (level) {
-        OFF -> R.string.haptics_off
-        SOFT -> R.string.haptics_soft
-        STRONG -> R.string.haptics_strong
-        else -> R.string.haptics_normal
-    }
-
-    /** Encender: doble golpe firme. Apagar: un toque corto y más flojo. */
-    fun play(context: Context, turningOn: Boolean, level: Int = Settings.haptics(context)) {
-        if (level == OFF) return
+    fun play(context: Context, turningOn: Boolean, strength: Int = Settings.haptics(context)) {
+        if (strength <= 0) return
         val vibrator = context.getSystemService(VibratorManager::class.java).defaultVibrator
         if (!vibrator.hasVibrator()) return
-        val scale = when (level) {
-            SOFT -> 0.35f
-            STRONG -> 1f
-            else -> 0.7f
-        }
-        val primitives = vibrator.areAllPrimitivesSupported(
-            Composition.PRIMITIVE_CLICK,
-            Composition.PRIMITIVE_TICK,
-        )
-        val effect = if (primitives) {
-            val composition = VibrationEffect.startComposition()
-            if (turningOn) {
-                composition.addPrimitive(Composition.PRIMITIVE_CLICK, scale)
-                    .addPrimitive(Composition.PRIMITIVE_CLICK, scale * 0.8f, 70)
-            } else {
-                composition.addPrimitive(Composition.PRIMITIVE_TICK, scale)
-            }
-            composition.compose()
+        val f = strength.coerceIn(1, 100) / 100f
+        val amplitude = if (vibrator.hasAmplitudeControl()) {
+            (40 + 215 * f).toInt().coerceIn(1, 255)
         } else {
-            val amplitude = (255 * scale).toInt().coerceIn(1, 255)
-            if (turningOn) {
-                VibrationEffect.createWaveform(
-                    longArrayOf(0, 25, 70, 20),
-                    intArrayOf(0, amplitude, 0, amplitude),
-                    -1,
-                )
-            } else {
-                VibrationEffect.createOneShot(15, amplitude)
-            }
+            VibrationEffect.DEFAULT_AMPLITUDE
+        }
+        val pulse = (8 + 52 * f).toLong() // de 8 ms a 60 ms
+        val effect = if (turningOn) {
+            // Doble golpe: el segundo algo más corto.
+            VibrationEffect.createWaveform(
+                longArrayOf(0, pulse, 70, pulse * 3 / 4),
+                intArrayOf(0, amplitude, 0, amplitude),
+                -1,
+            )
+        } else {
+            VibrationEffect.createOneShot(pulse * 2 / 3, amplitude)
         }
         vibrator.vibrate(effect)
     }

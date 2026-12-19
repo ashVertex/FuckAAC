@@ -61,9 +61,10 @@
                     style="@style/SectionTitle"
                     android:text="@string/ldac_title" />
 
-                <RadioGroup
+                <LinearLayout
                     android:id="@+id/ldac_presets"
-                    style="@style/Card" />
+                    style="@style/Card"
+                    android:orientation="vertical" />
 
                 <LinearLayout
                     android:id="@+id/ldac_custom"
@@ -71,12 +72,6 @@
                     android:layout_marginTop="12dp"
                     android:visibility="gone" />
             </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/haptics"
-                style="@style/Card"
-                android:layout_marginTop="32dp" />
-
 
             <TextView
                 style="@style/SectionTitle"
@@ -112,10 +107,30 @@
                 style="@style/PillButton"
                 android:text="@string/battery_fix" />
 
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/app_section" />
+
+            <!-- Vibración, color de acento y aviso de dispositivos nuevos; se rellena desde el código. -->
+            <LinearLayout
+                android:id="@+id/app_settings"
+                style="@style/Card"
+                android:clipChildren="false"
+                android:clipToPadding="false" />
+
+            <!-- Separa los créditos del resto de ajustes. -->
+            <View
+                android:layout_width="48dp"
+                android:layout_height="3dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="32dp"
+                android:background="@drawable/sheet_handle"
+                android:importantForAccessibility="no" />
+
             <Button
                 android:id="@+id/credits"
                 style="@style/PillButton"
-                android:layout_marginTop="40dp"
+                android:layout_marginTop="32dp"
                 android:text="@string/credits" />
         </LinearLayout>
     </ScrollView>

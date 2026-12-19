@@ -24,8 +24,10 @@ class MainActivity : Activity() {
     private lateinit var headline: TextView
     private lateinit var subtitle: TextView
     private var breathing: ObjectAnimator? = null
+    private var accent: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        accent = Accent.apply(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.main)
         power = findViewById(R.id.power)
@@ -53,6 +55,8 @@ class MainActivity : Activity() {
     // Al volver de los ajustes puede haber cambiado el códec elegido.
     override fun onResume() {
         super.onResume()
+        // Si se ha cambiado el color de acento en los ajustes, se vuelve a pintar todo.
+        if (accent != Accent.current(this).key) return recreate()
         showState(Settings.isEnabled(this))
         glow.alpha = if (Settings.isEnabled(this)) 1f else 0f
         updateBreathing()
@@ -152,7 +156,7 @@ class MainActivity : Activity() {
 
     private fun showText(enabled: Boolean) {
         headline.setText(if (enabled) R.string.killed else R.string.alive)
-        headline.setTextColor(getColor(if (enabled) R.color.killed else R.color.text_muted))
+        headline.setTextColor(if (enabled) Accent.color(this) else getColor(R.color.text_muted))
         subtitle.text = getString(R.string.forcing, codecName(Settings.codec(this)))
         // Oculto pero ocupando su sitio, para que el botón no salte al encender y apagar.
         subtitle.visibility = if (enabled) View.VISIBLE else View.INVISIBLE

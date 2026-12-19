@@ -2,10 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/card"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="28dp">
+    android:paddingHorizontal="28dp"
+    android:paddingTop="12dp">
 
     <ImageView
         android:layout_width="88dp"
@@ -23,14 +23,36 @@
         android:textSize="26sp"
         android:textStyle="bold" />
 
+    <!-- «balanced» reparte el texto entre líneas para que ninguna quede con una sola palabra. -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
+        android:breakStrategy="balanced"
         android:gravity="center"
         android:text="@string/credits_description"
         android:textColor="@color/text_muted"
         android:textSize="15sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:breakStrategy="balanced"
+        android:gravity="center"
+        android:text="@string/credits_promise"
+        android:textColor="@color/text"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/credits_forever"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:textColor="@color/text_muted"
+        android:textSize="14sp" />
 
     <Button
         android:id="@+id/github"
@@ -39,11 +61,8 @@
         android:background="@drawable/pill_filled"
         android:text="@string/credits_github" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/credits_font"
-        android:textColor="@color/text_muted"
-        android:textSize="12sp" />
+    <Button
+        android:id="@+id/third_party"
+        style="@style/PillButton"
+        android:text="@string/third_party" />
 </LinearLayout>
