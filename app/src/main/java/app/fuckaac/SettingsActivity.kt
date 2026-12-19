@@ -673,12 +673,20 @@ class SettingsActivity : Activity() {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT,
             ).apply { topMargin = dp(top) }
         }
-        content.addView(picker, wide(12))
+        content.addView(picker, wide(12 - ColorPicker.INSET).apply {
+            marginStart = -dp(ColorPicker.INSET)
+            marginEnd = -dp(ColorPicker.INSET)
+            bottomMargin = -dp(ColorPicker.INSET)
+        })
         content.addView(codeRow, wide(20))
         content.addView(name, wide(12))
         content.addView(save, wide(16))
         update()
-        sheet.padded(content)
+        // Sin recortar: el selector se sale por los lados para que sus bolitas quepan enteras.
+        (sheet.padded(content) as android.view.ViewGroup).apply {
+            clipChildren = false
+            clipToPadding = false
+        }
         sheet.show()
     }
 

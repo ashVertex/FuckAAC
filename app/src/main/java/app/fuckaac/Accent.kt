@@ -44,8 +44,9 @@ object Accent {
     /** El mismo color, casi transparente: el halo del botón. */
     fun glow(context: Context): Int = color(context) and 0x00FFFFFF or 0x33000000
 
+    /** Nombre del color; el personalizado sin nombre se muestra con su código, que es corto. */
     fun name(context: Context): String = preset(context)?.let { context.getString(it.name) }
-        ?: Settings.customAccentName(context) ?: context.getString(R.string.accent_custom)
+        ?: Settings.customAccentName(context) ?: hex(color(context))
 
     /** Cambia si cambia el color, también dentro del personalizado. */
     fun signature(context: Context): String = preset(context)?.key ?: "$CUSTOM:${color(context)}"

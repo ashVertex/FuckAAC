@@ -61,14 +61,15 @@ class ColorPicker(context: Context) : View(context) {
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = MeasureSpec.getSize(widthMeasureSpec)
-        setMeasuredDimension(width, (180 * density + gap + hueHeight).toInt())
+        setMeasuredDimension(width, (INSET * density * 2 + 180 * density + gap + hueHeight).toInt())
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        // Un margen para que las bolitas no se corten en los bordes.
-        val inset = 2 * density
-        square.set(inset, inset, w - inset, h - gap - hueHeight)
-        hueBar.set(inset, h - hueHeight, w - inset, h - inset)
+        // Hueco alrededor para que las bolitas no se corten en los bordes; quien lo use puede
+        // compensarlo con márgenes negativos de [INSET] dp para alinearlo con lo demás.
+        val inset = INSET * density
+        square.set(inset, inset, w - inset, h - inset - gap - hueHeight)
+        hueBar.set(inset, h - inset - hueHeight, w - inset, h - inset)
         val hues = IntArray(7) { Color.HSVToColor(floatArrayOf(it * 60f, 1f, 1f)) }
         huePaint.shader = LinearGradient(hueBar.left, 0f, hueBar.right, 0f, hues, null, Shader.TileMode.CLAMP)
         updateSquareShader()
@@ -101,6 +102,10 @@ class ColorPicker(context: Context) : View(context) {
         canvas.drawCircle(x, y, r, thumbFill)
         canvas.drawCircle(x, y, r + thumbShadow.strokeWidth, thumbShadow)
         canvas.drawCircle(x, y, r, thumbRing)
+    }
+
+    companion object {
+        const val INSET = 16
     }
 
     @SuppressLint("ClickableViewAccessibility")
