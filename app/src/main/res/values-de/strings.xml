@@ -7,7 +7,7 @@
     <string name="codec_title">Codec</string>
     <string name="no_phone">Dein Handy unterstützt ihn nicht</string>
     <string name="no_headphones">Deine Kopfhörer bieten ihn nicht an</string>
-    <string name="aac_really">Im Ernst?</string>
+    <string name="aac_really">Das muss ein Witz sein</string>
     <string name="ldac_title">LDAC-Einstellungen</string>
     <string name="ldac_auto">Automatisch</string>
     <string name="ldac_fidelity">Maximale Klangtreue</string>

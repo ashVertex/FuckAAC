@@ -7,7 +7,7 @@
     <string name="codec_title">Кодек</string>
     <string name="no_phone">Ваш телефон не поддерживает</string>
     <string name="no_headphones">Ваши наушники не поддерживают</string>
-    <string name="aac_really">Серьёзно?</string>
+    <string name="aac_really">Это, должно быть, шутка</string>
     <string name="ldac_title">Настройки LDAC</string>
     <string name="ldac_auto">Автоматически</string>
     <string name="ldac_fidelity">Максимальная точность</string>

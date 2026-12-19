@@ -7,7 +7,7 @@
     <string name="codec_title">Codec</string>
     <string name="no_phone">Votre téléphone ne le prend pas en charge</string>
     <string name="no_headphones">Vos écouteurs ne le proposent pas</string>
-    <string name="aac_really">Sérieusement ?</string>
+    <string name="aac_really">Ça doit être une blague</string>
     <string name="ldac_title">Réglages LDAC</string>
     <string name="ldac_auto">Automatique</string>
     <string name="ldac_fidelity">Fidélité maximale</string>

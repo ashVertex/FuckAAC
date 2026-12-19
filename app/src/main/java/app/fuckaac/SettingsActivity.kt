@@ -694,7 +694,8 @@ class SettingsActivity : Activity() {
         }
         // Con el teclado abierto el selector se esconde: así los campos caben enteros encima.
         sheet.onKeyboard = { open -> picker.visibility = if (open) View.GONE else View.VISIBLE }
-        content.addView(picker, wide(12 - ColorPicker.INSET).apply {
+        // Arriba sin margen negativo: la hoja recortaría la bolita cuando está en el borde superior.
+        content.addView(picker, wide(0).apply {
             marginStart = -dp(ColorPicker.INSET)
             marginEnd = -dp(ColorPicker.INSET)
             bottomMargin = -dp(ColorPicker.INSET)

@@ -7,7 +7,7 @@
     <string name="codec_title">Codec</string>
     <string name="no_phone">Il tuo telefono non lo supporta</string>
     <string name="no_headphones">I tuoi auricolari non lo offrono</string>
-    <string name="aac_really">Sul serio?</string>
+    <string name="aac_really">Dev’essere uno scherzo</string>
     <string name="ldac_title">Impostazioni LDAC</string>
     <string name="ldac_auto">Automatico</string>
     <string name="ldac_fidelity">Massima fedeltà</string>

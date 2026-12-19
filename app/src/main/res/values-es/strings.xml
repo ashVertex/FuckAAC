@@ -7,7 +7,7 @@
     <string name="codec_title">Códec</string>
     <string name="no_phone">Tu móvil no lo admite</string>
     <string name="no_headphones">Tus auriculares no lo ofrecen</string>
-    <string name="aac_really">¿En serio?</string>
+    <string name="aac_really">Esto debe ser una broma</string>
     <string name="ldac_title">Ajustes de LDAC</string>
     <string name="ldac_auto">Automático</string>
     <string name="ldac_fidelity">Máxima fidelidad</string>
