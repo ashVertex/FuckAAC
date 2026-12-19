@@ -228,9 +228,10 @@ Si Gradle ne trouve pas le SDK, créez un fichier `local.properties` avec la lig
 | Fonctionnement appli fermée | ✅ Testé |
 | Retour à SBC avec avis si le codec échoue | ✅ Testé |
 | Préréglages LDAC et préréglages personnels | ✅ Testé |
-| Réglages par appareil | 🔍 Implémenté, en attente de vérification |
+| Réglages par appareil | ✅ Testé |
+| Thème clair et sombre, couleur d’accent personnalisée | ✅ Testé |
 | Sept langues | ✅ Fait |
-| APK signé à télécharger | ⏳ En attente |
+| APK signé à télécharger | ✅ Publié : v1.0 |
 
 ---
 

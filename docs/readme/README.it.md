@@ -228,9 +228,10 @@ Se Gradle non trova l’SDK, crea un file `local.properties` con la riga `sdk.di
 | Funzionamento ad app chiusa | ✅ Provato |
 | Ritorno a SBC con avviso se il codec non va | ✅ Provato |
 | Preset LDAC e preset personali | ✅ Provato |
-| Impostazioni per dispositivo | 🔍 Implementato, da verificare |
+| Impostazioni per dispositivo | ✅ Provato |
+| Tema chiaro e scuro, colore di accento personalizzato | ✅ Provato |
 | Sette lingue | ✅ Fatto |
-| APK firmato da scaricare | ⏳ In sospeso |
+| APK firmato da scaricare | ✅ Pubblicato: v1.0 |
 
 ---
 

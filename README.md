@@ -228,9 +228,10 @@ Si Gradle no encuentra el SDK, crea un archivo `local.properties` con la línea 
 | Funcionamiento con la app cerrada | ✅ Probado |
 | Vuelta a SBC y aviso si el códec falla | ✅ Probado |
 | Preajustes de LDAC y preajustes propios | ✅ Probado |
-| Ajustes por dispositivo | 🔍 Implementado, pendiente de verificar |
+| Ajustes por dispositivo | ✅ Probado |
+| Tema claro y oscuro, color de acento propio | ✅ Probado |
 | Siete idiomas | ✅ Hecho |
-| APK firmado para descargar | ⏳ Pendiente |
+| APK firmado para descargar | ✅ Publicado: v1.0 |
 
 ---
 

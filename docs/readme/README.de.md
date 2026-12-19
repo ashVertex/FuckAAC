@@ -228,9 +228,10 @@ Findet Gradle das SDK nicht, lege eine Datei `local.properties` mit der Zeile `s
 | Funktioniert bei geschlossener App | ✅ Getestet |
 | Zurück zu SBC mit Hinweis, wenn der Codec scheitert | ✅ Getestet |
 | LDAC-Voreinstellungen und eigene Voreinstellungen | ✅ Getestet |
-| Einstellungen pro Gerät | 🔍 Umgesetzt, Prüfung ausstehend |
+| Einstellungen pro Gerät | ✅ Getestet |
+| Helles und dunkles Design, eigene Akzentfarbe | ✅ Getestet |
 | Sieben Sprachen | ✅ Fertig |
-| Signierte APK zum Download | ⏳ Ausstehend |
+| Signierte APK zum Download | ✅ Veröffentlicht: v1.0 |
 
 ---
 

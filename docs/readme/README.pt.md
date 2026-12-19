@@ -228,9 +228,10 @@ Se o Gradle não encontrar o SDK, cria um ficheiro `local.properties` com a linh
 | Funciona com a app fechada | ✅ Testado |
 | Volta a SBC com aviso se o codec falhar | ✅ Testado |
 | Predefinições LDAC e predefinições próprias | ✅ Testado |
-| Definições por dispositivo | 🔍 Implementado, por verificar |
+| Definições por dispositivo | ✅ Testado |
+| Tema claro e escuro, cor de destaque personalizada | ✅ Testado |
 | Sete idiomas | ✅ Feito |
-| APK assinado para transferir | ⏳ Pendente |
+| APK assinado para transferir | ✅ Publicado: v1.0 |
 
 ---
 

@@ -228,9 +228,10 @@ If Gradle can't find the SDK, create a `local.properties` file with the line `sd
 | Works with the app closed | ✅ Tested |
 | Falls back to SBC with a notice if the codec fails | ✅ Tested |
 | LDAC presets and custom presets | ✅ Tested |
-| Per-device settings | 🔍 Implemented, pending verification |
+| Per-device settings | ✅ Tested |
+| Light and dark theme, custom accent color | ✅ Tested |
 | Seven languages | ✅ Done |
-| Signed APK to download | ⏳ Pending |
+| Signed APK to download | ✅ Published: v1.0 |
 
 ---
 
