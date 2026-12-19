@@ -48,7 +48,9 @@
 
 **FuckAAC** hace una sola cosa y la hace bien. No es un ecualizador ni un panel lleno de opciones: es un botón. Se activa, se elige el códec una vez y la app se encarga del resto: actúa sola cada vez que conectas tus auriculares, aunque esté cerrada.
 
-Es **sencilla** porque lo importante cabe en una pantalla: un botón grande, un mensaje claro y, si quieres más, unos ajustes ordenados en tarjetas. Tiene un **diseño moderno**: tema oscuro pensado para el móvil, tipografía Space Grotesk, animaciones que acompañan cada toque, respuesta háptica, hojas que se cierran deslizando y siete colores de acento. Y **hace lo que promete**: después de pedir el cambio, comprueba que el códec se ha aplicado realmente; si los auriculares no lo aceptan, vuelve a SBC y avisa en lugar de fallar en silencio.
+FuckAAC nació de una necesidad: encontrar una alternativa simple y eficaz a AAC, el códec que Android **siempre** pone por defecto. Me ha dado problemas en todos los altavoces y auriculares Bluetooth que he tenido: artefactos, una compresión alta en los agudos y un sonido que acaba pareciendo un MP3 de 128 kbps.
+
+Es **sencilla** porque lo importante cabe en una pantalla: un botón grande, un mensaje claro y, si quieres más, unos ajustes ordenados en tarjetas. Tiene un **diseño moderno**: tema oscuro pensado para el móvil, tipografía Space Grotesk, animaciones que acompañan cada toque, respuesta háptica, hojas que se cierran deslizando y siete colores de acento o uno personalizado. Y **hace lo que promete**: después de pedir el cambio, comprueba que el códec se ha aplicado realmente; si los auriculares no lo aceptan, vuelve a SBC y avisa en lugar de fallar en silencio.
 
 Todo eso **gratis, sin anuncios y para siempre**. FuckAAC no tiene versión de pago, no lleva rastreadores, no usa librerías de terceros y no pide permiso para acceder a internet.
 
@@ -134,7 +136,7 @@ conectas los auriculares
         <h3>Diseño</h3>
         <ul>
           <li>Un botón grande con animaciones al encender y apagar</li>
-          <li>Tema oscuro, tipografía Space Grotesk y siete colores de acento</li>
+          <li>Tema oscuro, tipografía Space Grotesk y siete colores de acento o uno personalizado</li>
           <li>Vibración ajustable del 0 al 100 %</li>
           <li>Hojas que se cierran deslizando hacia abajo</li>
         </ul>

@@ -76,4 +76,11 @@
     <string name="use_general">Общие (%1$s)</string>
     <string name="general">Общие</string>
     <string name="credits_forever">Навсегда. Автор — %1$s</string>
+    <string name="main_no_permission">Нет разрешения на Bluetooth</string>
+    <string name="main_no_device">Нет подключённых Bluetooth-устройств</string>
+    <string name="accent_custom">Свой</string>
+    <string name="accent_custom_title">Свой цвет</string>
+    <string name="accent_code">Код цвета</string>
+    <string name="accent_code_hint">#FF4A3D или 255, 74, 61</string>
+    <string name="accent_name_hint">Название (необязательно)</string>
 </resources>

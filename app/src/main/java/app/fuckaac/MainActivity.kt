@@ -6,7 +6,16 @@ import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.bluetooth.BluetoothA2dp
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothProfile
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
@@ -26,6 +35,16 @@ class MainActivity : Activity() {
     private var breathing: ObjectAnimator? = null
     private var accent: String? = null
 
+    /** Por qué no se puede encender ahora mismo, o null si se puede. */
+    private enum class Blocker { PERMISSION, NO_DEVICE }
+
+    private var blocker: Blocker? = null
+
+    // Al conectar o desconectar unos auriculares, o al apagar Bluetooth, cambia si se puede encender.
+    private val bluetoothChanges = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = updateBlocker()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         accent = Accent.apply(this)
         super.onCreate(savedInstanceState)
@@ -37,6 +56,9 @@ class MainActivity : Activity() {
         subtitle = findViewById(R.id.subtitle)
 
         power.setOnClickListener { toggle() }
+        subtitle.setOnClickListener { if (blocker == Blocker.PERMISSION) askPermission() }
+        Accent.fill(glow, Accent.glow(this))
+        Accent.stroke(wave, (3 * resources.displayMetrics.density).toInt())
         findViewById<ImageButton>(R.id.settings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
@@ -47,16 +69,69 @@ class MainActivity : Activity() {
                     Manifest.permission.BLUETOOTH_CONNECT,
                     Manifest.permission.POST_NOTIFICATIONS,
                 ),
-                0,
+                REQUEST_START,
             )
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        registerReceiver(
+            bluetoothChanges,
+            IntentFilter().apply {
+                addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED)
+                addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
+            },
+            RECEIVER_EXPORTED,
+        )
+    }
+
+    override fun onStop() {
+        unregisterReceiver(bluetoothChanges)
+        super.onStop()
+    }
+
+    private fun askPermission() =
+        requestPermissions(arrayOf(Manifest.permission.BLUETOOTH_CONNECT), REQUEST_PILL)
+
+    override fun onRequestPermissionsResult(code: Int, permissions: Array<String>, results: IntArray) {
+        super.onRequestPermissionsResult(code, permissions, results)
+        // Denegado para siempre: Android ya no pregunta, así que se abren los ajustes de la app.
+        if (code == REQUEST_PILL && !hasPermission() &&
+            !shouldShowRequestPermissionRationale(Manifest.permission.BLUETOOTH_CONNECT)
+        ) {
+            startActivity(
+                Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                    .setData(Uri.parse("package:$packageName"))
+            )
+        }
+        updateBlocker()
+    }
+
+    private fun hasPermission() =
+        checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+
+    /** Sin permiso o sin nada conectado no hay a qué aplicar el códec: el botón no se enciende. */
+    @SuppressLint("MissingPermission")
+    private fun currentBlocker(): Blocker? {
+        if (!hasPermission()) return Blocker.PERMISSION
+        val adapter = getSystemService(BluetoothManager::class.java).adapter
+        val connected = adapter?.isEnabled == true &&
+            adapter.getProfileConnectionState(BluetoothProfile.A2DP) == BluetoothAdapter.STATE_CONNECTED
+        return if (connected) null else Blocker.NO_DEVICE
+    }
+
+    private fun updateBlocker() {
+        blocker = currentBlocker()
+        if (!Settings.isEnabled(this)) showState(false)
     }
 
     // Al volver de los ajustes puede haber cambiado el códec elegido.
     override fun onResume() {
         super.onResume()
         // Si se ha cambiado el color de acento en los ajustes, se vuelve a pintar todo.
-        if (accent != Accent.current(this).key) return recreate()
+        if (accent != Accent.signature(this)) return recreate()
+        blocker = currentBlocker()
         showState(Settings.isEnabled(this))
         glow.alpha = if (Settings.isEnabled(this)) 1f else 0f
         updateBreathing()
@@ -70,6 +145,8 @@ class MainActivity : Activity() {
 
     private fun toggle() {
         val enabled = !Settings.isEnabled(this)
+        // Apagar siempre se puede; encender, solo con algo a lo que aplicarlo.
+        if (enabled && blocker != null) return
         Settings.setEnabled(this, enabled)
         Haptics.play(this, turningOn = enabled)
         animateToggle(enabled)
@@ -150,16 +227,33 @@ class MainActivity : Activity() {
 
     private fun showButton(enabled: Boolean) {
         power.setBackgroundResource(if (enabled) R.drawable.power_on else R.drawable.power_off)
-        power.imageTintList = if (enabled) null else getColorStateList(R.color.text_muted)
+        if (enabled) Accent.fill(power)
+        power.imageTintList = if (enabled) ColorStateList.valueOf(Accent.onColor(Accent.color(this)))
+        else getColorStateList(R.color.text_muted)
         power.contentDescription = getString(if (enabled) R.string.power_on else R.string.power_off)
+        val blocked = !enabled && blocker != null
+        power.isEnabled = !blocked
+        power.alpha = if (blocked) 0.4f else 1f
     }
 
     private fun showText(enabled: Boolean) {
         headline.setText(if (enabled) R.string.killed else R.string.alive)
         headline.setTextColor(if (enabled) Accent.color(this) else getColor(R.color.text_muted))
-        subtitle.text = getString(R.string.forcing, codecName(Settings.codec(this)))
+        val blocked = if (enabled) null else blocker
+        subtitle.text = when (blocked) {
+            Blocker.PERMISSION -> getString(R.string.main_no_permission)
+            Blocker.NO_DEVICE -> getString(R.string.main_no_device)
+            null -> getString(R.string.forcing, codecName(Settings.codec(this)))
+        }
+        // La píldora del permiso se toca para concederlo.
+        subtitle.isClickable = blocked == Blocker.PERMISSION
         // Oculto pero ocupando su sitio, para que el botón no salte al encender y apagar.
-        subtitle.visibility = if (enabled) View.VISIBLE else View.INVISIBLE
+        subtitle.visibility = if (enabled || blocked != null) View.VISIBLE else View.INVISIBLE
+    }
+
+    private companion object {
+        const val REQUEST_START = 0
+        const val REQUEST_PILL = 1
     }
 }
 

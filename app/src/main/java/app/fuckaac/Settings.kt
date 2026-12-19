@@ -131,6 +131,8 @@ object Settings {
     private const val KEY_LDAC_SAVED = "ldac_saved"
     private const val USER_PREFIX = "user:"
     private const val KEY_ACCENT = "accent"
+    private const val KEY_ACCENT_CUSTOM = "accent_custom"
+    private const val KEY_ACCENT_CUSTOM_NAME = "accent_custom_name"
     private const val KEY_NOTIFY_NEW = "notify_new"
     private const val KEY_DEVICE_CODEC = "device_codec_"
     private const val KEY_DEVICE_LDAC = "device_ldac_"
@@ -262,6 +264,20 @@ object Settings {
 
     fun setAccent(context: Context, value: String) =
         prefs(context).edit().putString(KEY_ACCENT, value).apply()
+
+    /** Color personalizado (ARGB opaco), o null si nunca se ha creado. */
+    fun customAccent(context: Context): Int? =
+        prefs(context).takeIf { it.contains(KEY_ACCENT_CUSTOM) }?.getInt(KEY_ACCENT_CUSTOM, 0)
+
+    /** Nombre que el usuario dio al color personalizado; null si no le puso ninguno. */
+    fun customAccentName(context: Context): String? =
+        prefs(context).getString(KEY_ACCENT_CUSTOM_NAME, null)?.takeIf { it.isNotBlank() }
+
+    fun setCustomAccent(context: Context, color: Int, name: String?) = prefs(context).edit()
+        .putInt(KEY_ACCENT_CUSTOM, color)
+        .putString(KEY_ACCENT_CUSTOM_NAME, name?.trim()?.ifEmpty { null })
+        .putString(KEY_ACCENT, Accent.CUSTOM)
+        .apply()
 
     /** Avisar cuando se conecta un dispositivo que FuckAAC aún no controla. */
     fun notifyNew(context: Context): Boolean = prefs(context).getBoolean(KEY_NOTIFY_NEW, true)

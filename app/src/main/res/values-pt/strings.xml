@@ -76,4 +76,11 @@
     <string name="use_general">Geral (%1$s)</string>
     <string name="general">Geral</string>
     <string name="credits_forever">Para sempre. Feito por %1$s</string>
+    <string name="main_no_permission">Falta a permissão de Bluetooth</string>
+    <string name="main_no_device">Nenhum dispositivo Bluetooth ligado</string>
+    <string name="accent_custom">Personalizada</string>
+    <string name="accent_custom_title">Cor personalizada</string>
+    <string name="accent_code">Código da cor</string>
+    <string name="accent_code_hint">#FF4A3D ou 255, 74, 61</string>
+    <string name="accent_name_hint">Nome (opcional)</string>
 </resources>

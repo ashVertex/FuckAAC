@@ -48,7 +48,9 @@
 
 **FuckAAC** fait une seule chose, et la fait bien. Ce n’est ni un égaliseur ni un panneau rempli d’options : c’est un bouton. On l’active, on choisit le codec une fois et l’appli s’occupe du reste : elle agit seule à chaque connexion de vos écouteurs, même fermée.
 
-Elle est **simple**, parce que l’essentiel tient sur un seul écran : un grand bouton, un message clair et, si vous en voulez plus, des réglages rangés en cartes. Elle a un **design moderne** : thème sombre pensé pour le téléphone, police Space Grotesk, animations qui accompagnent chaque toucher, retour haptique, panneaux qui se ferment d’un glissement et sept couleurs d’accent. Et elle **fait ce qu’elle promet** : après avoir demandé le changement, elle vérifie que le codec a réellement été appliqué ; si les écouteurs le refusent, elle revient à SBC et prévient au lieu d’échouer en silence.
+FuckAAC est né d’un besoin : trouver une alternative simple et efficace à AAC, le codec qu’Android choisit **toujours** par défaut. Il m’a posé des problèmes sur toutes les enceintes et tous les écouteurs Bluetooth que j’ai eus : artefacts, compression forte dans les aigus et un son qui finit par ressembler à un MP3 à 128 kbit/s.
+
+Elle est **simple**, parce que l’essentiel tient sur un seul écran : un grand bouton, un message clair et, si vous en voulez plus, des réglages rangés en cartes. Elle a un **design moderne** : thème sombre pensé pour le téléphone, police Space Grotesk, animations qui accompagnent chaque toucher, retour haptique, panneaux qui se ferment d’un glissement et sept couleurs d’accent ou une personnalisée. Et elle **fait ce qu’elle promet** : après avoir demandé le changement, elle vérifie que le codec a réellement été appliqué ; si les écouteurs le refusent, elle revient à SBC et prévient au lieu d’échouer en silence.
 
 Tout cela **gratuitement, sans publicité et pour toujours**. FuckAAC n’a pas de version payante, pas de traqueurs, aucune bibliothèque tierce, et ne demande pas l’accès à Internet.
 
@@ -134,7 +136,7 @@ vous connectez vos écouteurs
         <h3>Design</h3>
         <ul>
           <li>Un grand bouton animé à l’activation et à la désactivation</li>
-          <li>Thème sombre, police Space Grotesk et sept couleurs d’accent</li>
+          <li>Thème sombre, police Space Grotesk et sept couleurs d’accent ou une personnalisée</li>
           <li>Vibration réglable de 0 à 100 %</li>
           <li>Panneaux qui se ferment en glissant vers le bas</li>
         </ul>

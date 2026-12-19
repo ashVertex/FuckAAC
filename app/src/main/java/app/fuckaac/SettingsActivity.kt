@@ -18,15 +18,18 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.IntentSender
 import android.content.pm.PackageManager
-import android.content.res.ColorStateList
+import android.graphics.Rect
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputFilter
+import android.text.Editable
 import android.text.InputType
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
+import android.text.TextWatcher
 import android.text.style.StyleSpan
 import android.util.Log
 import android.util.TypedValue
@@ -38,6 +41,7 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
+import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
@@ -50,6 +54,7 @@ class SettingsActivity : Activity() {
         const val EXTRA_LINK = "link"
         private const val GITHUB_URL = "https://github.com/ashVertex/FuckAAC"
         private const val AUTHOR = "ashVertex"
+        private const val KEY_SCROLL = "scroll"
 
         /** Lo que usa la app y su licencia, por apartados. */
         private val THIRD_PARTY = listOf(
@@ -70,6 +75,10 @@ class SettingsActivity : Activity() {
     }
 
     private lateinit var devices: LinearLayout
+    private lateinit var scroll: ScrollView
+
+    /** Desplazamiento que había antes de volver a crear la pantalla (al cambiar el color), o -1. */
+    private var pendingScroll = -1
     private var lastSupport: CodecSwitcher.Support? = null
 
     /**
@@ -94,6 +103,8 @@ class SettingsActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.settings)
         devices = findViewById(R.id.devices)
+        scroll = findViewById(R.id.scroll)
+        pendingScroll = savedInstanceState?.getInt(KEY_SCROLL, -1) ?: -1
         findViewById<View>(R.id.back).setOnClickListener { finish() }
         findViewById<Button>(R.id.add).setOnClickListener { chooseHeadphones() }
         findViewById<Button>(R.id.battery_fix).setOnClickListener {
@@ -103,6 +114,23 @@ class SettingsActivity : Activity() {
         buildAppSettings()
         findViewById<Button>(R.id.credits).setOnClickListener { showCredits() }
         handleLinkRequest(intent)
+        restoreScroll()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_SCROLL, scroll.scrollY)
+    }
+
+    /**
+     * Vuelve a donde estaba. Se repite cuando llegan los datos de Bluetooth, que alargan la
+     * pantalla: antes, el desplazamiento quedaría recortado.
+     */
+    private fun restoreScroll(done: Boolean = false) {
+        val y = pendingScroll
+        if (y < 0) return
+        if (done) pendingScroll = -1
+        scroll.post { scroll.scrollTo(0, y) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -200,7 +228,7 @@ class SettingsActivity : Activity() {
             }
             textSize = 17f
             setTextColor(getColor(R.color.text))
-            buttonTintList = getColorStateList(R.color.radio)
+            buttonTintList = Accent.checked(this@SettingsActivity, Accent.color(this@SettingsActivity), getColor(R.color.text_muted))
             minHeight = dp(56)
             setPadding(dp(8), dp(8), 0, dp(8))
             isEnabled = enabled
@@ -337,19 +365,7 @@ class SettingsActivity : Activity() {
     private fun askPresetName(config: LdacConfig) {
         val summary = Ldac.describe(this, config)
         val sheet = Sheet(this, getString(R.string.ldac_save))
-        val input = EditText(this).apply {
-            hint = summary
-            setHintTextColor(getColor(R.color.text_muted))
-            setTextColor(getColor(R.color.text))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
-            background = getDrawable(R.drawable.pill)
-            setPadding(dp(20), dp(14), dp(20), dp(14))
-            isSingleLine = true
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-            imeOptions = EditorInfo.IME_ACTION_DONE
-            filters = arrayOf(InputFilter.LengthFilter(40))
-            contentDescription = getString(R.string.ldac_preset_name)
-        }
+        val input = textField(summary, getString(R.string.ldac_preset_name), 40)
         var saved = false
         fun save() {
             if (saved) return // Enter puede llegar dos veces (al pulsar y al soltar).
@@ -384,11 +400,36 @@ class SettingsActivity : Activity() {
         sheet.showKeyboard(input)
     }
 
+    /** Campo de texto de una línea con forma de píldora. */
+    private fun textField(hint: String, description: String, max: Int) = EditText(this).apply {
+        this.hint = hint
+        setHintTextColor(getColor(R.color.text_muted))
+        setTextColor(getColor(R.color.text))
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
+        background = getDrawable(R.drawable.pill)
+        setPadding(dp(20), dp(14), dp(20), dp(14))
+        isSingleLine = true
+        inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+        imeOptions = EditorInfo.IME_ACTION_DONE
+        filters = arrayOf(InputFilter.LengthFilter(max))
+        contentDescription = description
+        Accent.field(this)
+    }
+
     private fun pillButton(text: String, filled: Boolean) =
         Button(this, null, 0, R.style.PillButton).apply {
             this.text = text
-            if (filled) background = getDrawable(R.drawable.pill_filled)
+            if (filled) fillPill(this, Accent.color(this@SettingsActivity))
         }
+
+    /** Rellena un botón del color y le pone el texto que se lea encima. */
+    private fun fillPill(button: Button, color: Int) {
+        if (button.background !is android.graphics.drawable.RippleDrawable) {
+            button.background = getDrawable(R.drawable.pill_filled)
+        }
+        Accent.fill(button, color)
+        button.setTextColor(Accent.onColor(color))
+    }
 
     private fun pickerRow(
         title: Int,
@@ -396,7 +437,6 @@ class SettingsActivity : Activity() {
         choices: List<Int>,
         name: (Int) -> String,
         enabled: Boolean = hasHeadphones(lastSupport),
-        swatch: ((Int) -> Int)? = null,
         onPick: (Int) -> Unit,
     ): LinearLayout = LinearLayout(this).apply {
         gravity = Gravity.CENTER_VERTICAL
@@ -419,12 +459,7 @@ class SettingsActivity : Activity() {
         setOnClickListener {
             val sheet = Sheet(this@SettingsActivity, getString(title))
             for (choice in choices) {
-                // Con [swatch], cada opción lleva delante un círculo de su color.
-                val text = if (swatch == null) name(choice) else SpannableStringBuilder("●  ").apply {
-                    setSpan(ForegroundColorSpan(swatch(choice)), 0, 1, 0)
-                    append(name(choice))
-                }
-                sheet.addItem(text, selected = name(choice) == value) { onPick(choice) }
+                sheet.addItem(name(choice), selected = name(choice) == value) { onPick(choice) }
             }
             sheet.show()
         }
@@ -439,42 +474,164 @@ class SettingsActivity : Activity() {
         val container = findViewById<LinearLayout>(R.id.app_settings)
         container.removeAllViews()
         buildHaptics(container)
-        container.addView(
-            pickerRow(
-                R.string.accent_title,
-                getString(Accent.current(this).name),
-                Accent.OPTIONS.indices.toList(),
-                { getString(Accent.OPTIONS[it].name) },
-                enabled = true,
-                swatch = { index -> getColor(Accent.OPTIONS[index].color) },
-            ) { index ->
-                val option = Accent.OPTIONS[index]
-                if (option.key != Accent.current(this).key) {
+        val accent = Accent.color(this)
+        val notify = Switch(this).apply {
+            text = getString(R.string.notify_new)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            setTextColor(getColor(R.color.text))
+            minHeight = dp(60)
+            isChecked = Settings.notifyNew(this@SettingsActivity)
+            thumbTintList = Accent.checked(this@SettingsActivity, accent, getColor(R.color.text_muted))
+            trackTintList = Accent.checked(
+                this@SettingsActivity, accent and 0x00FFFFFF or 0x66000000, getColor(R.color.outline),
+            )
+            setOnCheckedChangeListener { _, checked ->
+                Settings.setNotifyNew(this@SettingsActivity, checked)
+            }
+        }
+        container.addView(accentRow(notify))
+        container.addView(notify)
+    }
+
+    /**
+     * «Color de acento», con su nombre y una bolita del color a la derecha. La bolita queda en la
+     * misma columna que la del interruptor [below] encendido, que va justo debajo.
+     */
+    private fun accentRow(below: Switch): LinearLayout {
+        val name = Accent.name(this)
+        // Dónde queda la bolita del interruptor encendido, medido desde su borde derecho.
+        val track = Rect().also { below.trackDrawable?.getPadding(it) }
+        val thumbPadding = Rect().also { below.thumbDrawable?.getPadding(it) }
+        val thumb = (below.thumbDrawable?.intrinsicWidth ?: 0) - thumbPadding.left - thumbPadding.right
+        val size = thumb.takeIf { it in dp(14)..dp(28) } ?: dp(20)
+        val center = below.paddingEnd + track.right + (if (thumb > 0) thumb else size) / 2
+        return LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(60)
+            isClickable = true
+            isFocusable = true
+            contentDescription = "${getString(R.string.accent_title)}: $name"
+            background = getDrawable(TypedValue().also {
+                theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true)
+            }.resourceId)
+            addView(
+                label(getString(R.string.accent_title)),
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f),
+            )
+            addView(label(name).apply {
+                setTextColor(Accent.color(this@SettingsActivity))
+                setPadding(dp(16), 0, dp(12), 0)
+            })
+            addView(
+                View(this@SettingsActivity).apply {
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setColor(Accent.color(this@SettingsActivity))
+                    }
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                },
+                LinearLayout.LayoutParams(size, size).apply { marginEnd = (center - size / 2).coerceAtLeast(0) },
+            )
+            setOnClickListener { showAccentSheet() }
+        }
+    }
+
+    /** Los colores predefinidos y, al final, el personalizado. */
+    private fun showAccentSheet() {
+        val sheet = Sheet(this, getString(R.string.accent_title))
+        val current = Accent.preset(this)?.key
+        for (option in Accent.OPTIONS) {
+            sheet.addItem(swatch(getColor(option.color), getString(option.name)), option.key == current) {
+                if (option.key != current) {
                     Settings.setAccent(this, option.key)
                     recreate()
                 }
             }
-        )
-        container.addView(
-            Switch(this).apply {
-                text = getString(R.string.notify_new)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-                setTextColor(getColor(R.color.text))
-                minHeight = dp(60)
-                isChecked = Settings.notifyNew(this@SettingsActivity)
-                thumbTintList = ColorStateList(
-                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                    intArrayOf(Accent.color(this@SettingsActivity), getColor(R.color.text_muted)),
-                )
-                trackTintList = ColorStateList(
-                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                    intArrayOf(Accent.color(this@SettingsActivity) and 0x66FFFFFF, getColor(R.color.outline)),
-                )
-                setOnCheckedChangeListener { _, checked ->
-                    Settings.setNotifyNew(this@SettingsActivity, checked)
-                }
+        }
+        val custom = Settings.customAccent(this)
+        val customName = Settings.customAccentName(this) ?: getString(R.string.accent_custom)
+        sheet.addItem(
+            if (custom != null) swatch(custom, customName) else "○  $customName",
+            selected = current == null,
+        ) { showCustomAccent() }
+        sheet.show()
+    }
+
+    /** Un círculo del color delante del nombre. */
+    private fun swatch(color: Int, name: String) = SpannableStringBuilder("●  ").apply {
+        setSpan(ForegroundColorSpan(color), 0, 1, 0)
+        append(name)
+    }
+
+    /** Hoja para escribir un color en HEX o RGB, con su vista previa, y un nombre opcional. */
+    private fun showCustomAccent() {
+        val sheet = Sheet(this, getString(R.string.accent_custom_title))
+        val initial = Settings.customAccent(this) ?: Accent.color(this)
+        val preview = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(initial)
+        }
+        val code = textField(getString(R.string.accent_code_hint), getString(R.string.accent_code), 24).apply {
+            setText(Accent.hex(initial))
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or
+                InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
+            imeOptions = EditorInfo.IME_ACTION_NEXT
+        }
+        val name = textField(getString(R.string.accent_name_hint), getString(R.string.accent_name_hint), 20).apply {
+            setText(Settings.customAccentName(this@SettingsActivity).orEmpty())
+        }
+        val save = pillButton(getString(R.string.save), filled = true)
+        fun update() {
+            val color = Accent.parse(code.text.toString())
+            save.isEnabled = color != null
+            save.alpha = if (color != null) 1f else 0.4f
+            if (color != null) {
+                preview.setColor(color)
+                fillPill(save, color)
             }
+        }
+        code.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+            override fun afterTextChanged(s: Editable?) = update()
+        })
+        var saved = false
+        fun save() {
+            val color = Accent.parse(code.text.toString()) ?: return
+            if (saved) return // Enter puede llegar dos veces (al pulsar y al soltar).
+            saved = true
+            Settings.setCustomAccent(this, color, name.text.toString())
+            sheet.dismiss()
+            recreate()
+        }
+        name.setOnEditorActionListener { _, action, _ ->
+            if (action == EditorInfo.IME_ACTION_DONE) save()
+            action == EditorInfo.IME_ACTION_DONE
+        }
+        save.setOnClickListener { save() }
+
+        val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val codeRow = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        codeRow.addView(code, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        codeRow.addView(
+            View(this).apply {
+                background = preview
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            },
+            LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginStart = dp(12) },
         )
+        val wide = { top: Int ->
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT,
+            ).apply { topMargin = dp(top) }
+        }
+        content.addView(codeRow, wide(12))
+        content.addView(name, wide(12))
+        content.addView(save, wide(16))
+        update()
+        sheet.padded(content)
+        sheet.show()
+        sheet.showKeyboard(code)
     }
 
     /** Vibración: control deslizante de 0 (desactivada) a 100, con una prueba al soltar. */
@@ -545,6 +702,7 @@ class SettingsActivity : Activity() {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL)))
             sheet.dismiss()
         }
+        fillPill(view.findViewById(R.id.github), Accent.color(this))
         view.findViewById<Button>(R.id.third_party).setOnClickListener { showThirdParty() }
         view.findViewById<TextView>(R.id.credits_forever).text =
             SpannableStringBuilder(getString(R.string.credits_forever, AUTHOR)).apply {
@@ -612,6 +770,7 @@ class SettingsActivity : Activity() {
                 lastSupport = result?.second
                 buildCodecList(lastSupport)
                 showDevices(result?.first.orEmpty())
+                restoreScroll(done = true)
             }
         }
     }
@@ -641,6 +800,7 @@ class SettingsActivity : Activity() {
     private fun showMessage(text: String) {
         devices.removeAllViews()
         devices.addView(label(text, muted = true).apply { setPadding(0, dp(14), 0, dp(14)) })
+        restoreScroll(done = true)
     }
 
     private fun showDevices(rows: List<Row>) {

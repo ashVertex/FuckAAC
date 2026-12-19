@@ -48,7 +48,9 @@
 
 **FuckAAC** does one thing and does it well. It isn't an equalizer or a panel full of options: it's a button. Turn it on, choose the codec once and the app takes care of the rest: it acts on its own every time you connect your headphones, even when it's closed.
 
-It's **simple** because everything that matters fits on one screen: a big button, a clear message and, if you want more, settings neatly organized in cards. It has a **modern design**: a dark theme built for phones, the Space Grotesk typeface, animations that follow every tap, haptic feedback, sheets you close with a swipe and seven accent colors. And it **does what it promises**: after requesting the change, it checks that the codec was actually applied; if the headphones don't accept it, it falls back to SBC and notifies you instead of failing silently.
+FuckAAC was born out of a need: a simple and effective alternative to AAC, the codec Android **always** picks by default. It has given me trouble on every Bluetooth speaker and pair of headphones I've owned: artifacts, heavy compression in the highs and a sound that ends up like a 128 kbps MP3.
+
+It's **simple** because everything that matters fits on one screen: a big button, a clear message and, if you want more, settings neatly organized in cards. It has a **modern design**: a dark theme built for phones, the Space Grotesk typeface, animations that follow every tap, haptic feedback, sheets you close with a swipe and seven accent colors or a custom one. And it **does what it promises**: after requesting the change, it checks that the codec was actually applied; if the headphones don't accept it, it falls back to SBC and notifies you instead of failing silently.
 
 All of that **free, without ads, forever**. FuckAAC has no paid version, no trackers, no third-party libraries, and it doesn't ask for internet access.
 
@@ -134,7 +136,7 @@ you connect your headphones
         <h3>Design</h3>
         <ul>
           <li>A big button with animations when turning on and off</li>
-          <li>Dark theme, Space Grotesk typeface and seven accent colors</li>
+          <li>Dark theme, Space Grotesk typeface and seven accent colors or a custom one</li>
           <li>Adjustable vibration from 0 to 100 %</li>
           <li>Sheets you close by swiping down</li>
         </ul>

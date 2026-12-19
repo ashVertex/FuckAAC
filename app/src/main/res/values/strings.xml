@@ -80,4 +80,11 @@
     <string name="use_general">General (%1$s)</string>
     <string name="general">General</string>
     <string name="credits_forever">Forever. Made by %1$s</string>
+    <string name="main_no_permission">Bluetooth permission missing</string>
+    <string name="main_no_device">No Bluetooth device connected</string>
+    <string name="accent_custom">Custom</string>
+    <string name="accent_custom_title">Custom color</string>
+    <string name="accent_code">Color code</string>
+    <string name="accent_code_hint">#FF4A3D or 255, 74, 61</string>
+    <string name="accent_name_hint">Name (optional)</string>
 </resources>

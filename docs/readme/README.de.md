@@ -48,7 +48,9 @@
 
 **FuckAAC** macht eine einzige Sache, und die macht es gut. Es ist kein Equalizer und kein Panel voller Optionen: Es ist ein Knopf. Einschalten, einmal den Codec wählen, und die App erledigt den Rest: Sie handelt von selbst, jedes Mal wenn du deine Kopfhörer verbindest, auch wenn sie geschlossen ist.
 
-Sie ist **einfach**, weil alles Wichtige auf einen Bildschirm passt: ein großer Knopf, eine klare Meldung und, wenn du mehr willst, Einstellungen übersichtlich in Karten. Sie hat ein **modernes Design**: ein dunkles Theme fürs Handy, die Schrift Space Grotesk, Animationen bei jedem Tippen, haptisches Feedback, Fenster, die man mit einem Wisch schließt, und sieben Akzentfarben. Und sie **hält, was sie verspricht**: Nach dem Wechsel prüft sie, ob der Codec tatsächlich angewendet wurde; akzeptieren die Kopfhörer ihn nicht, geht sie zurück zu SBC und gibt Bescheid, statt still zu scheitern.
+FuckAAC ist aus einem Bedürfnis entstanden: eine einfache und wirksame Alternative zu AAC, dem Codec, den Android **immer** standardmäßig wählt. Er hat mir mit jedem Bluetooth-Lautsprecher und jedem Kopfhörer Probleme gemacht, den ich hatte: Artefakte, starke Kompression in den Höhen und ein Klang wie ein MP3 mit 128 kbit/s.
+
+Sie ist **einfach**, weil alles Wichtige auf einen Bildschirm passt: ein großer Knopf, eine klare Meldung und, wenn du mehr willst, Einstellungen übersichtlich in Karten. Sie hat ein **modernes Design**: ein dunkles Theme fürs Handy, die Schrift Space Grotesk, Animationen bei jedem Tippen, haptisches Feedback, Fenster, die man mit einem Wisch schließt, und sieben Akzentfarben oder eine eigene. Und sie **hält, was sie verspricht**: Nach dem Wechsel prüft sie, ob der Codec tatsächlich angewendet wurde; akzeptieren die Kopfhörer ihn nicht, geht sie zurück zu SBC und gibt Bescheid, statt still zu scheitern.
 
 Und das alles **kostenlos, ohne Werbung und für immer**. FuckAAC hat keine Bezahlversion, keine Tracker, keine Bibliotheken von Drittanbietern und fragt nicht nach Internetzugriff.
 
@@ -134,7 +136,7 @@ du verbindest deine Kopfhörer
         <h3>Design</h3>
         <ul>
           <li>Ein großer Knopf mit Animationen beim Ein- und Ausschalten</li>
-          <li>Dunkles Theme, Schrift Space Grotesk und sieben Akzentfarben</li>
+          <li>Dunkles Theme, Schrift Space Grotesk und sieben Akzentfarben oder eine eigene</li>
           <li>Vibration einstellbar von 0 bis 100 %</li>
           <li>Fenster, die man nach unten wegwischt</li>
         </ul>

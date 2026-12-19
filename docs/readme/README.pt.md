@@ -48,7 +48,9 @@
 
 O **FuckAAC** faz uma única coisa e fá-la bem. Não é um equalizador nem um painel cheio de opções: é um botão. Liga-se, escolhe-se o codec uma vez e a app trata do resto: atua sozinha sempre que ligas os auscultadores, mesmo fechada.
 
-É **simples**, porque o essencial cabe num ecrã: um botão grande, uma mensagem clara e, se quiseres mais, definições arrumadas em cartões. Tem um **design moderno**: tema escuro pensado para o telemóvel, tipo de letra Space Grotesk, animações que acompanham cada toque, resposta háptica, painéis que se fecham a deslizar e sete cores de destaque. E **faz o que promete**: depois de pedir a mudança, confirma que o codec foi realmente aplicado; se os auscultadores não o aceitarem, volta a SBC e avisa em vez de falhar em silêncio.
+O FuckAAC nasceu de uma necessidade: encontrar uma alternativa simples e eficaz ao AAC, o codec que o Android escolhe **sempre** por predefinição. Deu-me problemas em todas as colunas e auscultadores Bluetooth que tive: artefactos, compressão elevada nos agudos e um som que acaba por parecer um MP3 de 128 kbps.
+
+É **simples**, porque o essencial cabe num ecrã: um botão grande, uma mensagem clara e, se quiseres mais, definições arrumadas em cartões. Tem um **design moderno**: tema escuro pensado para o telemóvel, tipo de letra Space Grotesk, animações que acompanham cada toque, resposta háptica, painéis que se fecham a deslizar e sete cores de destaque ou uma personalizada. E **faz o que promete**: depois de pedir a mudança, confirma que o codec foi realmente aplicado; se os auscultadores não o aceitarem, volta a SBC e avisa em vez de falhar em silêncio.
 
 Tudo isto **grátis, sem anúncios e para sempre**. O FuckAAC não tem versão paga, não tem rastreadores, não usa bibliotecas de terceiros e não pede acesso à internet.
 
@@ -134,7 +136,7 @@ ligas os auscultadores
         <h3>Design</h3>
         <ul>
           <li>Um botão grande com animações ao ligar e desligar</li>
-          <li>Tema escuro, tipo de letra Space Grotesk e sete cores de destaque</li>
+          <li>Tema escuro, tipo de letra Space Grotesk e sete cores de destaque ou uma personalizada</li>
           <li>Vibração ajustável de 0 a 100 %</li>
           <li>Painéis que se fecham a deslizar para baixo</li>
         </ul>
