@@ -21,7 +21,7 @@
   </p>
 
   <div align="center">
-    <img src="https://img.shields.io/badge/versi%C3%B3n-0.1-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="Versión 0.1" />
+    <img src="https://img.shields.io/badge/versi%C3%B3n-1.0-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="Versión 1.0" />
     <img src="https://img.shields.io/badge/Android-13%2B-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=android" alt="Android 13 o superior" />
     <img src="https://img.shields.io/badge/Kotlin-sin%20dependencias-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=kotlin" alt="Kotlin, sin dependencias" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-GPL--3.0-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="Licencia GPL-3.0" /></a>
@@ -173,9 +173,9 @@ conectas los auriculares
   <tbody>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/Pr%C3%B3ximamente-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Próximamente" />
+        <a href="https://github.com/ashVertex/FuckAAC/releases/latest"><img src="https://img.shields.io/badge/Descargar-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Descargar" /></a>
         <br />
-        <sub>Mientras tanto, se puede compilar a partir del código fuente.</sub>
+        <sub>Descarga la última versión desde Releases. Android te pedirá permiso para instalarla. También se puede compilar a partir del código fuente.</sub>
       </td>
     </tr>
   </tbody>

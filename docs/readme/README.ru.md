@@ -21,7 +21,7 @@
   </p>
 
   <div align="center">
-    <img src="https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-0.1-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="версия 0.1" />
+    <img src="https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-1.0-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="версия 1.0" />
     <img src="https://img.shields.io/badge/Android-13%2B-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=android" alt="Android 13+" />
     <img src="https://img.shields.io/badge/Kotlin-%D0%B1%D0%B5%D0%B7%20%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=kotlin" alt="Kotlin" />
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="лицензия GPL-3.0" /></a>
@@ -173,9 +173,9 @@ FuckAAC появилось из необходимости: найти прос�
   <tbody>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%BE%D1%80%D0%BE-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Скоро" />
+        <a href="https://github.com/ashVertex/FuckAAC/releases/latest"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Скачать" /></a>
         <br />
-        <sub>А пока его можно собрать из исходного кода.</sub>
+        <sub>Последнюю версию можно взять в разделе Releases. Android попросит разрешить установку. Можно также собрать приложение из исходного кода.</sub>
       </td>
     </tr>
   </tbody>

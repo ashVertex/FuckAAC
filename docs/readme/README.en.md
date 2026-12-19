@@ -21,7 +21,7 @@
   </p>
 
   <div align="center">
-    <img src="https://img.shields.io/badge/version-0.1-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="version 0.1" />
+    <img src="https://img.shields.io/badge/version-1.0-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="version 1.0" />
     <img src="https://img.shields.io/badge/Android-13%2B-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=android" alt="Android 13+" />
     <img src="https://img.shields.io/badge/Kotlin-no%20dependencies-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=kotlin" alt="Kotlin" />
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="license GPL-3.0" /></a>
@@ -173,9 +173,9 @@ you connect your headphones
   <tbody>
     <tr>
       <td align="center">
-        <img src="https://img.shields.io/badge/Coming%20soon-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Coming soon" />
+        <a href="https://github.com/ashVertex/FuckAAC/releases/latest"><img src="https://img.shields.io/badge/Download-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Download" /></a>
         <br />
-        <sub>In the meantime, it can be built from source.</sub>
+        <sub>Get the latest version from Releases. Android will ask you to allow installing it. You can also build it from the source code.</sub>
       </td>
     </tr>
   </tbody>
