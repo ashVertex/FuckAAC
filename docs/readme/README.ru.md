@@ -25,11 +25,6 @@
     <img src="https://img.shields.io/badge/Android-13%2B-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=android" alt="Android 13+" />
     <img src="https://img.shields.io/badge/Kotlin-%D0%B1%D0%B5%D0%B7%20%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=kotlin" alt="Kotlin" />
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="лицензия GPL-3.0" /></a>
-    <br />
-    <img src="https://img.shields.io/badge/%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D0%B0-0-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="реклама" />
-    <img src="https://img.shields.io/badge/%D1%82%D1%80%D0%B5%D0%BA%D0%B5%D1%80%D1%8B-0-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="трекеры" />
-    <img src="https://img.shields.io/badge/internet-%D0%BD%D0%B5%20%D0%BD%D1%83%D0%B6%D0%B5%D0%BD-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="internet" />
-    <img src="https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA%D0%B8-7-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="языки" />
   </div>
 
   <p align="center">

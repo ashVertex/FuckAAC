@@ -25,11 +25,6 @@
     <img src="https://img.shields.io/badge/Android-13%2B-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=android" alt="Android 13+" />
     <img src="https://img.shields.io/badge/Kotlin-no%20dependencies-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=kotlin" alt="Kotlin" />
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="license GPL-3.0" /></a>
-    <br />
-    <img src="https://img.shields.io/badge/ads-0-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="ads" />
-    <img src="https://img.shields.io/badge/trackers-0-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="trackers" />
-    <img src="https://img.shields.io/badge/internet-not%20used-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="internet" />
-    <img src="https://img.shields.io/badge/languages-7-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="languages" />
   </div>
 
   <p align="center">
