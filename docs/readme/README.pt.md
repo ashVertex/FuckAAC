@@ -51,11 +51,11 @@
 
 ---
 
-O **FuckAAC** faz uma única coisa e fá-la bem. Não é uma app de equalizadores nem um painel com cem opções em que ninguém mexe: é um botão. Ligas, escolhes o codec uma vez e esqueces, porque a app atua sozinha sempre que ligas os auscultadores, mesmo fechada.
+O **FuckAAC** faz uma única coisa e fá-la bem. Não é um equalizador nem um painel cheio de opções: é um botão. Liga-se, escolhe-se o codec uma vez e a app trata do resto: atua sozinha sempre que ligas os auscultadores, mesmo fechada.
 
-É **simples**, porque o essencial cabe num ecrã: um botão grande, uma mensagem clara e, se quiseres mais, definições arrumadas em cartões. Tem um **design moderno** a sério, não um modelo: tema escuro pensado para o telemóvel, tipo de letra Space Grotesk, animações que acompanham cada toque, resposta háptica, painéis que se fecham a deslizar e sete cores de destaque para a tornares tua. E **faz o que promete**: depois de pedir a mudança, confirma que o codec foi mesmo aplicado; se os auscultadores não o aceitarem, volta a SBC e avisa-te em vez de falhar em silêncio.
+É **simples**, porque o essencial cabe num ecrã: um botão grande, uma mensagem clara e, se quiseres mais, definições arrumadas em cartões. Tem um **design moderno**: tema escuro pensado para o telemóvel, tipo de letra Space Grotesk, animações que acompanham cada toque, resposta háptica, painéis que se fecham a deslizar e sete cores de destaque. E **faz o que promete**: depois de pedir a mudança, confirma que o codec foi realmente aplicado; se os auscultadores não o aceitarem, volta a SBC e avisa em vez de falhar em silêncio.
 
-Tudo isto **grátis, sem anúncios e para sempre**. O FuckAAC não tem versão paga, não tem rastreadores, não usa bibliotecas de terceiros e nem sequer pede acesso à internet: não há nada para enviar para lado nenhum.
+Tudo isto **grátis, sem anúncios e para sempre**. O FuckAAC não tem versão paga, não tem rastreadores, não usa bibliotecas de terceiros e não pede acesso à internet.
 
 ```
 ligas os auscultadores
@@ -92,7 +92,7 @@ ligas os auscultadores
         <ul>
           <li>SBC, LDAC, aptX, aptX HD, LC3, Opus e Samsung SSC</li>
           <li>Os que o telemóvel ou os auscultadores não suportam ficam a cinzento, com o motivo</li>
-          <li>O AAC também está, à parte. Nunca se sabe. A sério?</li>
+          <li>O AAC também está disponível, separado dos restantes</li>
           <li>Se o codec falhar, volta a SBC e avisa-te</li>
         </ul>
       </div>
@@ -147,7 +147,7 @@ ligas os auscultadores
     </td>
     <td width="50%" valign="top">
       <div align="left">
-        <h3>Tua a sério</h3>
+        <h3>Privacidade e acessibilidade</h3>
         <ul>
           <li>Sem anúncios, sem rastreadores e sem acesso à internet</li>
           <li>Grátis e de código aberto, para sempre</li>
@@ -178,7 +178,7 @@ ligas os auscultadores
       <td align="center">
         <img src="https://img.shields.io/badge/Em%20breve-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Em breve" />
         <br />
-        <sub>Entretanto, podes compilá-la tu mesmo em poucos minutos.</sub>
+        <sub>Entretanto, pode ser compilada a partir do código-fonte.</sub>
       </td>
     </tr>
   </tbody>
@@ -227,11 +227,11 @@ Se o Gradle não encontrar o SDK, cria um ficheiro `local.properties` com a linh
 
 | Parte | Estado |
 |---|---|
-| Mudança de codec ao ligar | ✅ Testado num Galaxy S25 com uns CMF Buds Pro 2 |
+| Mudança de codec ao ligar | ✅ Testado num Samsung Galaxy S25 com CMF Buds Pro 2 |
 | Funciona com a app fechada | ✅ Testado |
 | Volta a SBC com aviso se o codec falhar | ✅ Testado |
 | Predefinições LDAC e predefinições próprias | ✅ Testado |
-| Definições por dispositivo | 🔍 Feito; falta testar numa ligação real |
+| Definições por dispositivo | 🔍 Implementado, por verificar |
 | Sete idiomas | ✅ Feito |
 | APK assinado para transferir | ⏳ Pendente |
 
@@ -300,8 +300,6 @@ O FuckAAC é software livre com licença [GPL-3.0](../../LICENSE). Podes usá-lo
 
 - Manter o aviso de copyright: `Copyright (C) 2026 ashVertex · https://github.com/ashVertex/FuckAAC`.
 - Publicar o código da tua versão com a mesma licença, GPL-3.0.
-
-Ninguém pode pegar no FuckAAC, fechá-lo e vendê-lo como seu.
 
 ---
 

@@ -51,11 +51,11 @@
 
 ---
 
-**FuckAAC** hace una sola cosa y la hace bien. No es una app de ecualizadores, ni un panel con cien opciones que nadie toca: es un botón. Lo enciendes, eliges tu códec una vez y te olvidas, porque la app actúa sola cada vez que conectas tus auriculares, aunque esté cerrada.
+**FuckAAC** hace una sola cosa y la hace bien. No es un ecualizador ni un panel lleno de opciones: es un botón. Se activa, se elige el códec una vez y la app se encarga del resto: actúa sola cada vez que conectas tus auriculares, aunque esté cerrada.
 
-Es **sencilla** porque lo importante cabe en una pantalla: un botón grande, un mensaje claro y, si quieres más, unos ajustes ordenados en tarjetas. Tiene un **diseño moderno** de verdad, no una plantilla: tema oscuro pensado para el móvil, tipografía Space Grotesk, animaciones que acompañan cada toque, respuesta háptica, hojas que se cierran deslizando y siete colores de acento para hacerla tuya. Y **hace lo que promete**: después de pedir el cambio, comprueba que el códec se ha aplicado de verdad; si tus auriculares no lo aceptan, vuelve a SBC y te avisa en lugar de fallar en silencio.
+Es **sencilla** porque lo importante cabe en una pantalla: un botón grande, un mensaje claro y, si quieres más, unos ajustes ordenados en tarjetas. Tiene un **diseño moderno**: tema oscuro pensado para el móvil, tipografía Space Grotesk, animaciones que acompañan cada toque, respuesta háptica, hojas que se cierran deslizando y siete colores de acento. Y **hace lo que promete**: después de pedir el cambio, comprueba que el códec se ha aplicado realmente; si los auriculares no lo aceptan, vuelve a SBC y avisa en lugar de fallar en silencio.
 
-Todo eso **gratis, sin anuncios y para siempre**. FuckAAC no tiene versión de pago, no lleva rastreadores, no usa ninguna librería de terceros y ni siquiera pide permiso para acceder a internet: no hay nada que mandar a ningún sitio.
+Todo eso **gratis, sin anuncios y para siempre**. FuckAAC no tiene versión de pago, no lleva rastreadores, no usa librerías de terceros y no pide permiso para acceder a internet.
 
 ```
 conectas los auriculares
@@ -92,7 +92,7 @@ conectas los auriculares
         <ul>
           <li>SBC, LDAC, aptX, aptX HD, LC3, Opus y Samsung SSC</li>
           <li>Los que no admiten tu móvil o tus auriculares salen en gris, con el motivo</li>
-          <li>AAC también está, aparte. Por si acaso. ¿En serio?</li>
+          <li>AAC también está disponible, separado del resto</li>
           <li>Si el códec falla, vuelve a SBC y te avisa</li>
         </ul>
       </div>
@@ -147,7 +147,7 @@ conectas los auriculares
     </td>
     <td width="50%" valign="top">
       <div align="left">
-        <h3>Tuya de verdad</h3>
+        <h3>Privacidad y acceso</h3>
         <ul>
           <li>Sin anuncios, sin rastreadores y sin acceso a internet</li>
           <li>Gratis y de código abierto, para siempre</li>
@@ -178,7 +178,7 @@ conectas los auriculares
       <td align="center">
         <img src="https://img.shields.io/badge/Pr%C3%B3ximamente-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Próximamente" />
         <br />
-        <sub>Mientras tanto, puedes compilarla tú mismo en un par de minutos.</sub>
+        <sub>Mientras tanto, se puede compilar a partir del código fuente.</sub>
       </td>
     </tr>
   </tbody>
@@ -227,11 +227,11 @@ Si Gradle no encuentra el SDK, crea un archivo `local.properties` con la línea 
 
 | Parte | Estado |
 |---|---|
-| Cambio de códec al conectar | ✅ Probado en un Galaxy S25 con unos CMF Buds Pro 2 |
+| Cambio de códec al conectar | ✅ Probado en Samsung Galaxy S25 con CMF Buds Pro 2 |
 | Funcionamiento con la app cerrada | ✅ Probado |
 | Vuelta a SBC y aviso si el códec falla | ✅ Probado |
 | Preajustes de LDAC y preajustes propios | ✅ Probado |
-| Ajustes por dispositivo | 🔍 Hecho; falta probarlo en una conexión real |
+| Ajustes por dispositivo | 🔍 Implementado, pendiente de verificar |
 | Siete idiomas | ✅ Hecho |
 | APK firmado para descargar | ⏳ Pendiente |
 
@@ -300,8 +300,6 @@ FuckAAC es software libre con licencia [GPL-3.0](LICENSE). Puedes usarlo, estudi
 
 - Mantener el aviso de copyright: `Copyright (C) 2026 ashVertex · https://github.com/ashVertex/FuckAAC`.
 - Publicar el código de tu versión con la misma licencia, GPL-3.0.
-
-Nadie puede coger FuckAAC, cerrarlo y venderlo como algo suyo.
 
 ---
 

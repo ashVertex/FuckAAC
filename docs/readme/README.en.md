@@ -51,11 +51,11 @@
 
 ---
 
-**FuckAAC** does one thing and does it well. It isn't an equalizer app or a panel with a hundred options nobody touches: it's a button. Turn it on, choose your codec once and forget about it, because the app acts on its own every time you connect your headphones, even when it's closed.
+**FuckAAC** does one thing and does it well. It isn't an equalizer or a panel full of options: it's a button. Turn it on, choose the codec once and the app takes care of the rest: it acts on its own every time you connect your headphones, even when it's closed.
 
-It's **simple** because everything that matters fits on one screen: a big button, a clear message and, if you want more, settings neatly organized in cards. It has a genuinely **modern design**, not a template: a dark theme built for phones, the Space Grotesk typeface, animations that follow every tap, haptic feedback, sheets you close with a swipe and seven accent colors to make it yours. And it **does what it promises**: after requesting the change, it checks that the codec was actually applied; if your headphones don't accept it, it falls back to SBC and tells you instead of failing silently.
+It's **simple** because everything that matters fits on one screen: a big button, a clear message and, if you want more, settings neatly organized in cards. It has a **modern design**: a dark theme built for phones, the Space Grotesk typeface, animations that follow every tap, haptic feedback, sheets you close with a swipe and seven accent colors. And it **does what it promises**: after requesting the change, it checks that the codec was actually applied; if the headphones don't accept it, it falls back to SBC and notifies you instead of failing silently.
 
-All of that **free, without ads, forever**. FuckAAC has no paid version, no trackers, no third-party libraries, and it doesn't even ask for internet access: there's nothing to send anywhere.
+All of that **free, without ads, forever**. FuckAAC has no paid version, no trackers, no third-party libraries, and it doesn't ask for internet access.
 
 ```
 you connect your headphones
@@ -92,7 +92,7 @@ you connect your headphones
         <ul>
           <li>SBC, LDAC, aptX, aptX HD, LC3, Opus and Samsung SSC</li>
           <li>The ones your phone or headphones don't support are greyed out, with the reason</li>
-          <li>AAC is there too, set apart. Just in case. You must be kidding me</li>
+          <li>AAC is also available, set apart from the rest</li>
           <li>If the codec fails, it falls back to SBC and tells you</li>
         </ul>
       </div>
@@ -147,7 +147,7 @@ you connect your headphones
     </td>
     <td width="50%" valign="top">
       <div align="left">
-        <h3>Truly yours</h3>
+        <h3>Privacy and access</h3>
         <ul>
           <li>No ads, no trackers and no internet access</li>
           <li>Free and open source, forever</li>
@@ -178,7 +178,7 @@ you connect your headphones
       <td align="center">
         <img src="https://img.shields.io/badge/Coming%20soon-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Coming soon" />
         <br />
-        <sub>In the meantime, you can build it yourself in a couple of minutes.</sub>
+        <sub>In the meantime, it can be built from source.</sub>
       </td>
     </tr>
   </tbody>
@@ -227,11 +227,11 @@ If Gradle can't find the SDK, create a `local.properties` file with the line `sd
 
 | Part | Status |
 |---|---|
-| Codec switch on connection | ✅ Tested on a Galaxy S25 with CMF Buds Pro 2 |
+| Codec switch on connection | ✅ Tested on Samsung Galaxy S25 with CMF Buds Pro 2 |
 | Works with the app closed | ✅ Tested |
 | Falls back to SBC with a notice if the codec fails | ✅ Tested |
 | LDAC presets and custom presets | ✅ Tested |
-| Per-device settings | 🔍 Done; still to be tested on a real connection |
+| Per-device settings | 🔍 Implemented, pending verification |
 | Seven languages | ✅ Done |
 | Signed APK to download | ⏳ Pending |
 
@@ -300,8 +300,6 @@ FuckAAC is free software licensed under the [GPL-3.0](../../LICENSE). You can us
 
 - Keep the copyright notice: `Copyright (C) 2026 ashVertex · https://github.com/ashVertex/FuckAAC`.
 - Publish the code of your version under the same license, GPL-3.0.
-
-Nobody can take FuckAAC, close it and sell it as their own.
 
 ---
 

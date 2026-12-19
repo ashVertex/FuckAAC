@@ -51,11 +51,11 @@
 
 ---
 
-**FuckAAC** fait une seule chose, et la fait bien. Ce n’est pas une appli d’égaliseur ni un panneau de cent options que personne ne touche : c’est un bouton. Vous l’activez, vous choisissez votre codec une fois et vous l’oubliez, car l’appli agit seule à chaque connexion de vos écouteurs, même fermée.
+**FuckAAC** fait une seule chose, et la fait bien. Ce n’est ni un égaliseur ni un panneau rempli d’options : c’est un bouton. On l’active, on choisit le codec une fois et l’appli s’occupe du reste : elle agit seule à chaque connexion de vos écouteurs, même fermée.
 
-Elle est **simple**, parce que l’essentiel tient sur un seul écran : un grand bouton, un message clair et, si vous en voulez plus, des réglages rangés en cartes. Elle a un vrai **design moderne**, pas un modèle tout fait : thème sombre pensé pour le téléphone, police Space Grotesk, animations qui accompagnent chaque toucher, retour haptique, panneaux qui se ferment d’un glissement et sept couleurs d’accent pour la personnaliser. Et elle **fait ce qu’elle promet** : après avoir demandé le changement, elle vérifie que le codec a vraiment été appliqué ; si vos écouteurs le refusent, elle revient à SBC et vous prévient au lieu d’échouer en silence.
+Elle est **simple**, parce que l’essentiel tient sur un seul écran : un grand bouton, un message clair et, si vous en voulez plus, des réglages rangés en cartes. Elle a un **design moderne** : thème sombre pensé pour le téléphone, police Space Grotesk, animations qui accompagnent chaque toucher, retour haptique, panneaux qui se ferment d’un glissement et sept couleurs d’accent. Et elle **fait ce qu’elle promet** : après avoir demandé le changement, elle vérifie que le codec a réellement été appliqué ; si les écouteurs le refusent, elle revient à SBC et prévient au lieu d’échouer en silence.
 
-Tout cela **gratuitement, sans publicité et pour toujours**. FuckAAC n’a pas de version payante, pas de traqueurs, aucune bibliothèque tierce, et ne demande même pas l’accès à Internet : il n’y a rien à envoyer nulle part.
+Tout cela **gratuitement, sans publicité et pour toujours**. FuckAAC n’a pas de version payante, pas de traqueurs, aucune bibliothèque tierce, et ne demande pas l’accès à Internet.
 
 ```
 vous connectez vos écouteurs
@@ -92,7 +92,7 @@ vous connectez vos écouteurs
         <ul>
           <li>SBC, LDAC, aptX, aptX HD, LC3, Opus et Samsung SSC</li>
           <li>Ceux que votre téléphone ou vos écouteurs ne prennent pas en charge sont grisés, avec la raison</li>
-          <li>AAC est là aussi, à part. Au cas où. Sérieusement ?</li>
+          <li>AAC est aussi disponible, séparé des autres</li>
           <li>Si le codec échoue, retour à SBC avec un avis</li>
         </ul>
       </div>
@@ -147,7 +147,7 @@ vous connectez vos écouteurs
     </td>
     <td width="50%" valign="top">
       <div align="left">
-        <h3>Vraiment à vous</h3>
+        <h3>Confidentialité et accessibilité</h3>
         <ul>
           <li>Sans publicité, sans traqueurs et sans accès à Internet</li>
           <li>Gratuite et open source, pour toujours</li>
@@ -178,7 +178,7 @@ vous connectez vos écouteurs
       <td align="center">
         <img src="https://img.shields.io/badge/Bient%C3%B4t-APK-FF4A3D?style=for-the-badge&labelColor=0E0E10" height="40" alt="Bientôt" />
         <br />
-        <sub>En attendant, vous pouvez la compiler vous-même en quelques minutes.</sub>
+        <sub>En attendant, elle peut être compilée à partir du code source.</sub>
       </td>
     </tr>
   </tbody>
@@ -227,11 +227,11 @@ Si Gradle ne trouve pas le SDK, créez un fichier `local.properties` avec la lig
 
 | Partie | État |
 |---|---|
-| Changement de codec à la connexion | ✅ Testé sur un Galaxy S25 avec des CMF Buds Pro 2 |
+| Changement de codec à la connexion | ✅ Testé sur Samsung Galaxy S25 avec CMF Buds Pro 2 |
 | Fonctionnement appli fermée | ✅ Testé |
 | Retour à SBC avec avis si le codec échoue | ✅ Testé |
 | Préréglages LDAC et préréglages personnels | ✅ Testé |
-| Réglages par appareil | 🔍 Fait ; reste à tester sur une vraie connexion |
+| Réglages par appareil | 🔍 Implémenté, en attente de vérification |
 | Sept langues | ✅ Fait |
 | APK signé à télécharger | ⏳ En attente |
 
@@ -300,8 +300,6 @@ FuckAAC est un logiciel libre sous licence [GPL-3.0](../../LICENSE). Vous pouvez
 
 - Conserver l’avis de copyright : `Copyright (C) 2026 ashVertex · https://github.com/ashVertex/FuckAAC`.
 - Publier le code de votre version sous la même licence, GPL-3.0.
-
-Personne ne peut prendre FuckAAC, le fermer et le vendre comme le sien.
 
 ---
 
