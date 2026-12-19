@@ -22,6 +22,7 @@ class HeadphonesReceiver : BroadcastReceiver() {
         if (context.checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) !=
             PackageManager.PERMISSION_GRANTED
         ) return
+        if (!Settings.isEnabled(context)) return
 
         val app = context.applicationContext
         val pending = goAsync()

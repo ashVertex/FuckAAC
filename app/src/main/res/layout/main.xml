@@ -1,71 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
+    android:clipChildren="false"
     android:fitsSystemWindows="true">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="22dp"
+        android:accessibilityHeading="true"
+        android:text="@string/app_name"
+        android:textColor="@color/text"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/settings"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="12dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/settings"
+        android:padding="15dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_settings" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:clipChildren="false"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingVertical="24dp">
+        android:paddingHorizontal="24dp">
+
+        <!-- El halo y la onda van detrás del botón; la animación los escala. -->
+        <FrameLayout
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:clipChildren="false">
+
+            <View
+                android:id="@+id/wave"
+                android:layout_width="176dp"
+                android:layout_height="176dp"
+                android:layout_gravity="center"
+                android:alpha="0"
+                android:background="@drawable/power_wave"
+                android:importantForAccessibility="no" />
+
+            <View
+                android:id="@+id/glow"
+                android:layout_width="212dp"
+                android:layout_height="212dp"
+                android:layout_gravity="center"
+                android:background="@drawable/power_glow"
+                android:importantForAccessibility="no" />
+
+            <ImageButton
+                android:id="@+id/power"
+                android:layout_width="176dp"
+                android:layout_height="176dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/power_on"
+                android:padding="58dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_power" />
+        </FrameLayout>
 
         <TextView
+            android:id="@+id/headline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:accessibilityHeading="true"
-            android:text="@string/app_name"
-            android:textAppearance="@android:style/TextAppearance.DeviceDefault.Large" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:paddingVertical="72dp">
-
-            <TextView
-                android:id="@+id/sbc"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:importantForAccessibility="no"
-                android:text="@string/sbc"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="24sp" />
-
-            <Switch
-                android:id="@+id/codec"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:contentDescription="@string/switch_description"
-                android:minWidth="48dp"
-                android:minHeight="48dp" />
-
-            <TextView
-                android:id="@+id/ldac"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:importantForAccessibility="no"
-                android:text="@string/ldac"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="24sp" />
-        </LinearLayout>
+            android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:letterSpacing="-0.02"
+            android:textSize="44sp"
+            android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/status"
-            android:layout_width="match_parent"
+            android:id="@+id/subtitle"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:accessibilityLiveRegion="polite"
-            android:lineSpacingExtra="4dp"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/add"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="@string/add" />
+            android:layout_marginTop="16dp"
+            android:background="@drawable/chip"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:textColor="@color/text_muted"
+            android:textSize="15sp" />
     </LinearLayout>
-</ScrollView>
+</FrameLayout>

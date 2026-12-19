@@ -1,54 +1,43 @@
 package app.fuckaac
 
 import android.Manifest
+import android.animation.ObjectAnimator
+import android.animation.PropertyValuesHolder
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.AlertDialog
-import android.bluetooth.BluetoothA2dp
-import android.bluetooth.BluetoothClass
-import android.bluetooth.BluetoothDevice
-import android.bluetooth.BluetoothManager
-import android.companion.AssociationInfo
-import android.companion.AssociationRequest
-import android.companion.BluetoothDeviceFilter
-import android.companion.CompanionDeviceManager
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
-import android.content.IntentSender
-import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
-import android.util.Log
-import android.widget.Button
-import android.widget.Switch
+import android.os.PowerManager
+import android.view.View
+import android.view.animation.DecelerateInterpolator
+import android.view.animation.OvershootInterpolator
+import android.widget.ImageButton
 import android.widget.TextView
-import android.widget.Toast
 
-@SuppressLint("MissingPermission", "UseSwitchCompatOrMaterialCode")
+/** Pantalla principal: solo el botón de encendido y el códec que se fuerza. */
 class MainActivity : Activity() {
-    private lateinit var status: TextView
-    private lateinit var codec: Switch
-
-    private val bluetoothChanges = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = refresh()
-    }
+    private lateinit var power: ImageButton
+    private lateinit var glow: View
+    private lateinit var wave: View
+    private lateinit var headline: TextView
+    private lateinit var subtitle: TextView
+    private var breathing: ObjectAnimator? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.main)
-        status = findViewById(R.id.status)
-        codec = findViewById(R.id.codec)
-        codec.isChecked = Settings.useLdac(this)
-        showChoice()
-        codec.setOnCheckedChangeListener { _, ldac ->
-            Settings.setUseLdac(this, ldac)
-            showChoice()
-            applyToConnected()
+        power = findViewById(R.id.power)
+        glow = findViewById(R.id.glow)
+        wave = findViewById(R.id.wave)
+        headline = findViewById(R.id.headline)
+        subtitle = findViewById(R.id.subtitle)
+
+        power.setOnClickListener { toggle() }
+        findViewById<ImageButton>(R.id.settings).setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
-        findViewById<TextView>(R.id.sbc).setOnClickListener { codec.isChecked = false }
-        findViewById<TextView>(R.id.ldac).setOnClickListener { codec.isChecked = true }
-        findViewById<Button>(R.id.add).setOnClickListener { chooseHeadphones() }
 
         if (savedInstanceState == null) {
             requestPermissions(
@@ -61,135 +50,125 @@ class MainActivity : Activity() {
         }
     }
 
-    override fun onStart() {
-        super.onStart()
-        registerReceiver(
-            bluetoothChanges,
-            IntentFilter(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED),
-            RECEIVER_EXPORTED,
-        )
-    }
-
-    // También se ejecuta al cerrar el diálogo de permisos.
+    // Al volver de los ajustes puede haber cambiado el códec elegido.
     override fun onResume() {
         super.onResume()
-        refresh()
+        showState(Settings.isEnabled(this))
+        glow.alpha = if (Settings.isEnabled(this)) 1f else 0f
+        updateBreathing()
     }
 
-    override fun onStop() {
-        unregisterReceiver(bluetoothChanges)
-        super.onStop()
+    override fun onPause() {
+        breathing?.cancel()
+        breathing = null
+        super.onPause()
     }
 
-    private fun showChoice() {
-        val ldac = codec.isChecked
-        findViewById<TextView>(R.id.sbc).alpha = if (ldac) 0.6f else 1f
-        findViewById<TextView>(R.id.ldac).alpha = if (ldac) 1f else 0.6f
-        codec.stateDescription = getString(if (ldac) R.string.ldac else R.string.sbc)
-    }
-
-    private fun hasPermission() =
-        checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) ==
-            PackageManager.PERMISSION_GRANTED
-
-    private fun refresh() = withConnected { _, _ -> }
-
-    private fun applyToConnected() {
-        if (hasPermission()) status.setText(R.string.applying)
-        withConnected { a2dp, device ->
-            val outcome = CodecSwitcher.apply(applicationContext, a2dp, device)
-            Log.i(TAG, "Desde la app: $outcome")
-            Notifier.report(applicationContext, device, outcome)
+    private fun toggle() {
+        val enabled = !Settings.isEnabled(this)
+        Settings.setEnabled(this, enabled)
+        Haptics.play(this, turningOn = enabled)
+        animateToggle(enabled)
+        if (enabled) {
+            askBatteryExemption(this)
+            CodecSwitcher.applyToConnected(this)
         }
     }
 
-    /** Ejecuta [action] con cada dispositivo conectado y después muestra el códec real. */
-    private fun withConnected(action: (BluetoothA2dp, BluetoothDevice) -> Unit) {
-        if (!CodecSwitcher.isSupported) {
-            status.setText(R.string.unsupported)
+    /** Hundir y rebotar el botón, lanzar una onda al encender y cambiar el texto con un fundido. */
+    private fun animateToggle(enabled: Boolean) {
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            showState(enabled)
+            glow.alpha = if (enabled) 1f else 0f
             return
         }
-        if (!hasPermission()) {
-            status.setText(R.string.need_permission)
-            return
+        power.animate().cancel()
+        power.animate()
+            .scaleX(0.86f).scaleY(0.86f)
+            .setDuration(90)
+            .setInterpolator(DecelerateInterpolator())
+            .withEndAction {
+                showButton(enabled)
+                power.animate()
+                    .scaleX(1f).scaleY(1f)
+                    .setDuration(420)
+                    .setInterpolator(OvershootInterpolator(3f))
+                    .start()
+            }
+            .start()
+
+        if (enabled) {
+            wave.apply {
+                animate().cancel()
+                scaleX = 1f; scaleY = 1f; alpha = 0.9f
+                animate().scaleX(1.55f).scaleY(1.55f).alpha(0f)
+                    .setDuration(700).setInterpolator(DecelerateInterpolator(1.6f)).start()
+            }
         }
-        val app = applicationContext
-        CodecSwitcher.worker.execute {
-            val text = try {
-                CodecSwitcher.withA2dp(app) { a2dp ->
-                    a2dp.connectedDevices.joinToString("\n\n") { device ->
-                        action(a2dp, device)
-                        "${device.name ?: device.address}\n${describe(a2dp, device)}"
-                    }
-                }
-            } catch (e: RuntimeException) {
-                Log.e(TAG, "Error al consultar Bluetooth", e)
-                null
+        glow.animate().alpha(if (enabled) 1f else 0f).setDuration(320).start()
+
+        val shift = 10 * resources.displayMetrics.density
+        headline.animate().cancel()
+        headline.animate().alpha(0f).translationY(-shift).setDuration(120)
+            .withEndAction {
+                showText(enabled)
+                headline.translationY = shift
+                headline.animate().alpha(1f).translationY(0f).setDuration(260)
+                    .setInterpolator(DecelerateInterpolator()).start()
             }
-            runOnUiThread {
-                status.text = text.orEmpty().ifEmpty { getString(R.string.none_connected) }
-            }
+            .start()
+        updateBreathing()
+    }
+
+    /** Mientras está encendido, el halo «respira» despacio. */
+    private fun updateBreathing() {
+        breathing?.cancel()
+        breathing = null
+        glow.scaleX = 1f
+        glow.scaleY = 1f
+        if (!Settings.isEnabled(this) || !ValueAnimator.areAnimatorsEnabled()) return
+        breathing = ObjectAnimator.ofPropertyValuesHolder(
+            glow,
+            PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, 1.07f),
+            PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, 1.07f),
+        ).apply {
+            duration = 1800
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            start()
         }
     }
 
-    private fun describe(a2dp: BluetoothA2dp, device: BluetoothDevice): String {
-        if (!CodecSwitcher.isLinked(applicationContext, device)) {
-            return getString(R.string.not_linked)
-        }
-        val type = CodecSwitcher.currentCodec(a2dp, device)
-            ?: return getString(R.string.codec_unknown)
-        return getString(R.string.in_use, codecName(type))
+    private fun showState(enabled: Boolean) {
+        showButton(enabled)
+        showText(enabled)
     }
 
-    private fun chooseHeadphones() {
-        if (!hasPermission()) {
-            status.setText(R.string.need_permission)
-            return
-        }
-        val candidates = getSystemService(BluetoothManager::class.java).adapter
-            ?.bondedDevices.orEmpty()
-            .filter {
-                it.bluetoothClass?.majorDeviceClass == BluetoothClass.Device.Major.AUDIO_VIDEO &&
-                    !CodecSwitcher.isLinked(this, it)
-            }
-            .sortedBy { it.name }
-        if (candidates.isEmpty()) {
-            toast(getString(R.string.nothing_to_add))
-            return
-        }
-        AlertDialog.Builder(this)
-            .setTitle(R.string.add)
-            .setItems(candidates.map { it.name ?: it.address }.toTypedArray()) { _, i ->
-                link(candidates[i])
-            }
-            .show()
+    private fun showButton(enabled: Boolean) {
+        power.setBackgroundResource(if (enabled) R.drawable.power_on else R.drawable.power_off)
+        power.imageTintList = if (enabled) null else getColorStateList(R.color.text_muted)
+        power.contentDescription = getString(if (enabled) R.string.power_on else R.string.power_off)
     }
 
-    /** Pide a Android que vincule [device] con la app, lo que autoriza a cambiar su códec. */
-    private fun link(device: BluetoothDevice) {
-        val request = AssociationRequest.Builder()
-            .addDeviceFilter(BluetoothDeviceFilter.Builder().setAddress(device.address).build())
-            .setSingleDevice(true)
-            .build()
-        getSystemService(CompanionDeviceManager::class.java).associate(
-            request,
-            mainExecutor,
-            object : CompanionDeviceManager.Callback() {
-                override fun onAssociationPending(intentSender: IntentSender) {
-                    startIntentSenderForResult(intentSender, 0, null, 0, 0, 0)
-                }
-
-                override fun onAssociationCreated(associationInfo: AssociationInfo) {
-                    applyToConnected()
-                }
-
-                override fun onFailure(error: CharSequence?) {
-                    Log.w(TAG, "Vinculación fallida: $error")
-                    toast(getString(R.string.link_failed, error ?: "?"))
-                }
-            },
-        )
+    private fun showText(enabled: Boolean) {
+        headline.setText(if (enabled) R.string.killed else R.string.alive)
+        headline.setTextColor(getColor(if (enabled) R.color.killed else R.color.text_muted))
+        subtitle.text = getString(R.string.forcing, codecName(Settings.codec(this)))
+        // Oculto pero ocupando su sitio, para que el botón no salte al encender y apagar.
+        subtitle.visibility = if (enabled) View.VISIBLE else View.INVISIBLE
     }
-
-    private fun toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
 }
+
+/** Pide que Android no duerma la app, para que reciba siempre el aviso de conexión. */
+fun askBatteryExemption(activity: Activity, always: Boolean = false) {
+    if (isBatteryUnrestricted(activity)) return
+    if (!always && !Settings.firstBatteryAsk(activity)) return
+    @SuppressLint("BatteryLife")
+    val intent = Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+        .setData(Uri.parse("package:${activity.packageName}"))
+    activity.startActivity(intent)
+}
+
+fun isBatteryUnrestricted(activity: Activity): Boolean =
+    activity.getSystemService(PowerManager::class.java)
+        .isIgnoringBatteryOptimizations(activity.packageName)

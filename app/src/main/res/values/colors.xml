@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="icon_background">#B3261E</color>
+    <color name="killed">#FF4A3D</color>
+    <color name="killed_glow">#33FF4A3D</color>
+    <color name="background">#0E0E10</color>
+    <color name="surface">#1A1A1E</color>
+    <color name="outline">#2E2E34</color>
+    <color name="text">#F2F2F4</color>
+    <color name="text_muted">#9A9AA3</color>
 </resources>

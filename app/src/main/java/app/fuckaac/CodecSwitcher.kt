@@ -1,14 +1,17 @@
 package app.fuckaac
 
 import android.annotation.SuppressLint
+import android.annotation.TargetApi
 import android.bluetooth.BluetoothA2dp
 import android.bluetooth.BluetoothCodecConfig
 import android.bluetooth.BluetoothCodecStatus
+import android.bluetooth.BluetoothCodecType
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.companion.CompanionDeviceManager
 import android.content.Context
+import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import java.lang.reflect.InvocationTargetException
@@ -76,36 +79,115 @@ object CodecSwitcher {
         }
     }
 
-    /** Aplica el códec elegido; si es LDAC y no se puede, recurre a SBC. */
+    /** Aplica el códec elegido; si no se puede, recurre a SBC. */
     fun apply(context: Context, a2dp: BluetoothA2dp, device: BluetoothDevice): Outcome {
         if (!isLinked(context, device)) return Outcome.NOT_LINKED
         val target = Settings.codec(context)
+        val ldac = Settings.ldac(context)
         return when {
-            switchTo(a2dp, device, target) -> Outcome.APPLIED
-            target == BluetoothCodecConfig.SOURCE_CODEC_TYPE_LDAC &&
-                switchTo(a2dp, device, BluetoothCodecConfig.SOURCE_CODEC_TYPE_SBC) ->
+            switchTo(a2dp, device, target, ldac) -> Outcome.APPLIED
+            target != BluetoothCodecConfig.SOURCE_CODEC_TYPE_SBC &&
+                switchTo(a2dp, device, BluetoothCodecConfig.SOURCE_CODEC_TYPE_SBC, ldac) ->
                 Outcome.FELL_BACK
             else -> Outcome.FAILED
+        }
+    }
+
+    /** Aplica el códec a todos los auriculares conectados, en segundo plano. */
+    fun applyToConnected(context: Context, done: () -> Unit = {}) {
+        val app = context.applicationContext
+        worker.execute {
+            try {
+                withA2dp(app) { a2dp ->
+                    for (device in a2dp.connectedDevices) {
+                        val outcome = apply(app, a2dp, device)
+                        Log.i(TAG, "Aplicado a ${device.name}: $outcome")
+                        if (outcome != Outcome.NOT_LINKED) Notifier.report(app, device, outcome)
+                    }
+                }
+            } catch (e: RuntimeException) {
+                Log.e(TAG, "Error al cambiar el códec", e)
+            }
+            done()
         }
     }
 
     fun currentCodec(a2dp: BluetoothA2dp, device: BluetoothDevice): Int? =
         status(a2dp, device)?.codecConfig?.codecType
 
-    private fun switchTo(a2dp: BluetoothA2dp, device: BluetoothDevice, type: Int): Boolean {
+    /**
+     * Qué admite el móvil y qué admiten los auriculares conectados y vinculados.
+     * [headphones] es null si no hay ninguno; [ldac] es la capacidad LDAC de los auriculares.
+     */
+    data class Support(
+        val phone: Set<Int>?,
+        val headphones: Set<Int>?,
+        val ldac: BluetoothCodecConfig?,
+    )
+
+    /** Bloquea: llámalo desde [worker]. */
+    fun support(context: Context, a2dp: BluetoothA2dp): Support {
+        val statuses = a2dp.connectedDevices
+            .filter { isLinked(context, it) }
+            .mapNotNull { status(a2dp, it) }
+        val local = statuses.flatMap { s -> s.codecsLocalCapabilities.map { it.codecType } }.toSet()
+        if (local.isNotEmpty()) Settings.setPhoneCodecs(context, local)
+        val phone = local.ifEmpty { null } ?: Settings.phoneCodecs(context) ?: supportedByPhone(a2dp)
+        val headphones = if (statuses.isEmpty()) null else {
+            statuses.flatMap { s -> s.codecsSelectableCapabilities.map { it.codecType } }.toSet()
+        }
+        val ldac = statuses.firstNotNullOfOrNull {
+            it.capability(BluetoothCodecConfig.SOURCE_CODEC_TYPE_LDAC)
+        }
+        return Support(phone, headphones, ldac)
+    }
+
+    /** API pública desde Android 15: códecs del móvil sin necesidad de auriculares. */
+    @Suppress("DEPRECATION")
+    @SuppressLint("InlinedApi")
+    private fun supportedByPhone(a2dp: BluetoothA2dp): Set<Int>? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return null
+        return supportedByPhone35(a2dp)
+    }
+
+    @TargetApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    @Suppress("DEPRECATION")
+    @SuppressLint("InlinedApi")
+    private fun supportedByPhone35(a2dp: BluetoothA2dp): Set<Int>? = try {
+        val ids = mapOf(
+            BluetoothCodecType.CODEC_ID_SBC to BluetoothCodecConfig.SOURCE_CODEC_TYPE_SBC,
+            BluetoothCodecType.CODEC_ID_AAC to BluetoothCodecConfig.SOURCE_CODEC_TYPE_AAC,
+            BluetoothCodecType.CODEC_ID_APTX to BluetoothCodecConfig.SOURCE_CODEC_TYPE_APTX,
+            BluetoothCodecType.CODEC_ID_APTX_HD to BluetoothCodecConfig.SOURCE_CODEC_TYPE_APTX_HD,
+            BluetoothCodecType.CODEC_ID_LDAC to BluetoothCodecConfig.SOURCE_CODEC_TYPE_LDAC,
+            BluetoothCodecType.CODEC_ID_OPUS to BluetoothCodecConfig.SOURCE_CODEC_TYPE_OPUS,
+        )
+        a2dp.supportedCodecTypes.mapNotNull { ids[it.codecId] }.toSet().ifEmpty { null }
+    } catch (e: RuntimeException) {
+        Log.i(TAG, "El móvil no da su lista de códecs: $e")
+        null
+    }
+
+    private fun switchTo(
+        a2dp: BluetoothA2dp,
+        device: BluetoothDevice,
+        type: Int,
+        ldac: LdacConfig,
+    ): Boolean {
         // Recién conectados, la lista de códecs puede tardar: está completa cuando incluye SBC.
         val status = poll(2_000) {
             status(a2dp, device)?.takeIf {
                 it.capability(BluetoothCodecConfig.SOURCE_CODEC_TYPE_SBC) != null
             }
         } ?: return false
-        if (status.codecConfig?.codecType != type) {
-            val capability = status.capability(type)
-            if (capability == null) {
-                Log.i(TAG, "${codecName(type)} no está entre los códecs disponibles")
-                return false
-            }
-            if (!request(a2dp, device, capability)) return false
+        val capability = status.capability(type)
+        if (capability == null) {
+            Log.i(TAG, "${codecName(type)} no está entre los códecs disponibles")
+            return false
+        }
+        val wanted = desiredConfig(type, capability, ldac)
+        if (!status.codecConfig.matches(wanted)) {
+            if (!request(a2dp, device, wanted)) return false
         }
         // Dos lecturas seguidas iguales: así no damos por bueno un cambio que se revierte al momento.
         var matches = 0
@@ -115,19 +197,47 @@ object CodecSwitcher {
         } ?: false
     }
 
+    /**
+     * Android solo acepta un valor por parámetro, o 0 para que decida él.
+     * LDAC sigue los ajustes del usuario; el resto de códecs, el máximo que admitan los auriculares.
+     */
+    // Los valores de LDAC vienen de los ajustes y son siempre constantes válidas o 0 (automático).
+    @SuppressLint("WrongConstant")
+    private fun desiredConfig(
+        type: Int,
+        capability: BluetoothCodecConfig,
+        ldac: LdacConfig,
+    ): BluetoothCodecConfig {
+        val builder = BluetoothCodecConfig.Builder()
+            .setCodecType(type)
+            .setCodecPriority(BluetoothCodecConfig.CODEC_PRIORITY_HIGHEST)
+            .setChannelMode(capability.channelMode.takeHighestOneBit())
+        if (type == BluetoothCodecConfig.SOURCE_CODEC_TYPE_LDAC) {
+            // Un valor que estos auriculares no admiten pasa a automático en lugar de fallar.
+            builder.setSampleRate(ldac.sampleRate.takeIf { it and capability.sampleRate != 0 } ?: 0)
+                .setBitsPerSample(ldac.bitsPerSample.takeIf { it and capability.bitsPerSample != 0 } ?: 0)
+                .setCodecSpecific1(ldac.quality.toLong())
+        } else {
+            builder.setSampleRate(capability.sampleRate.takeHighestOneBit())
+                .setBitsPerSample(capability.bitsPerSample.takeHighestOneBit())
+        }
+        return builder.build()
+    }
+
+    /** ¿Ya está activo [wanted]? Los parámetros a 0 (automático) valen con cualquier valor. */
+    private fun BluetoothCodecConfig?.matches(wanted: BluetoothCodecConfig): Boolean {
+        if (this == null || codecType != wanted.codecType) return false
+        if (wanted.codecType != BluetoothCodecConfig.SOURCE_CODEC_TYPE_LDAC) return true
+        return (wanted.sampleRate == 0 || sampleRate == wanted.sampleRate) &&
+            (wanted.bitsPerSample == 0 || bitsPerSample == wanted.bitsPerSample) &&
+            (wanted.codecSpecific1 == 0L || codecSpecific1 == wanted.codecSpecific1)
+    }
+
     private fun request(
         a2dp: BluetoothA2dp,
         device: BluetoothDevice,
-        capability: BluetoothCodecConfig,
+        config: BluetoothCodecConfig,
     ): Boolean {
-        // Android rechaza la petición si no lleva un único valor de cada parámetro: pedimos el mayor.
-        val config = BluetoothCodecConfig.Builder()
-            .setCodecType(capability.codecType)
-            .setCodecPriority(BluetoothCodecConfig.CODEC_PRIORITY_HIGHEST)
-            .setSampleRate(capability.sampleRate.takeHighestOneBit())
-            .setBitsPerSample(capability.bitsPerSample.takeHighestOneBit())
-            .setChannelMode(capability.channelMode.takeHighestOneBit())
-            .build()
         Log.i(TAG, "Pidiendo $config")
         return call { setPreference.invoke(a2dp, device, config); true } ?: false
     }
@@ -158,13 +268,15 @@ object CodecSwitcher {
     }
 }
 
+@Suppress("DEPRECATION")
 fun codecName(type: Int): String = when (type) {
     BluetoothCodecConfig.SOURCE_CODEC_TYPE_SBC -> "SBC"
     BluetoothCodecConfig.SOURCE_CODEC_TYPE_AAC -> "AAC"
     BluetoothCodecConfig.SOURCE_CODEC_TYPE_APTX -> "aptX"
     BluetoothCodecConfig.SOURCE_CODEC_TYPE_APTX_HD -> "aptX HD"
     BluetoothCodecConfig.SOURCE_CODEC_TYPE_LDAC -> "LDAC"
+    BluetoothCodecConfig.SOURCE_CODEC_TYPE_LC3 -> "LC3"
     BluetoothCodecConfig.SOURCE_CODEC_TYPE_OPUS -> "Opus"
-    8 -> "SSC" // Samsung Seamless Codec, fuera de la API pública.
+    8 -> "Samsung SSC" // Samsung Seamless Codec, fuera de la API pública.
     else -> "códec $type"
 }

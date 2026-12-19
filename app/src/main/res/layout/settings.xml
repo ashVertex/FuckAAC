@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+
+        <ImageButton
+            android:id="@+id/back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:accessibilityHeading="true"
+            android:text="@string/settings"
+            android:textColor="@color/text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="32dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_marginTop="8dp"
+                android:text="@string/codec_title" />
+
+            <RadioGroup
+                android:id="@+id/codecs"
+                style="@style/Card" />
+
+            <LinearLayout
+                android:id="@+id/ldac_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/SectionTitle"
+                    android:text="@string/ldac_title" />
+
+                <RadioGroup
+                    android:id="@+id/ldac_presets"
+                    style="@style/Card" />
+
+                <LinearLayout
+                    android:id="@+id/ldac_custom"
+                    style="@style/Card"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/haptics"
+                style="@style/Card"
+                android:layout_marginTop="32dp" />
+
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/headphones" />
+
+            <LinearLayout
+                android:id="@+id/devices"
+                style="@style/Card"
+                android:accessibilityLiveRegion="polite" />
+
+            <Button
+                android:id="@+id/add"
+                style="@style/PillButton"
+                android:text="@string/add" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/background" />
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    android:id="@+id/battery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="12dp"
+                    android:textColor="@color/text"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/battery_fix"
+                style="@style/PillButton"
+                android:text="@string/battery_fix" />
+
+            <Button
+                android:id="@+id/credits"
+                style="@style/PillButton"
+                android:layout_marginTop="40dp"
+                android:text="@string/credits" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
