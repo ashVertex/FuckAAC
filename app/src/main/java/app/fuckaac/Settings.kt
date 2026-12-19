@@ -134,6 +134,7 @@ object Settings {
     private const val KEY_ACCENT_CUSTOM = "accent_custom"
     private const val KEY_ACCENT_CUSTOM_NAME = "accent_custom_name"
     private const val KEY_NOTIFY_NEW = "notify_new"
+    private const val KEY_LIGHT = "light_theme"
     private const val KEY_DEVICE_CODEC = "device_codec_"
     private const val KEY_DEVICE_LDAC = "device_ldac_"
     private const val KEY_DEVICE_CODECS = "device_codecs_"
@@ -278,6 +279,12 @@ object Settings {
         .putString(KEY_ACCENT_CUSTOM_NAME, name?.trim()?.ifEmpty { null })
         .putString(KEY_ACCENT, Accent.CUSTOM)
         .apply()
+
+    /** Tema claro; por defecto, el oscuro. */
+    fun lightTheme(context: Context): Boolean = prefs(context).getBoolean(KEY_LIGHT, false)
+
+    fun setLightTheme(context: Context, value: Boolean) =
+        prefs(context).edit().putBoolean(KEY_LIGHT, value).apply()
 
     /** Avisar cuando se conecta un dispositivo que FuckAAC aún no controla. */
     fun notifyNew(context: Context): Boolean = prefs(context).getBoolean(KEY_NOTIFY_NEW, true)

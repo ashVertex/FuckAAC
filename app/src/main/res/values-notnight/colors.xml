@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema claro. El oscuro, el de por defecto, está en values/colors.xml. -->
+<resources>
+    <color name="background">#F4F4F6</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="outline">#DEDEE4</color>
+    <color name="text">#141416</color>
+    <color name="text_muted">#6E6E78</color>
+    <color name="ripple">#18000000</color>
+</resources>

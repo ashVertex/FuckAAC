@@ -83,4 +83,7 @@
     <string name="accent_code">Codice colore</string>
     <string name="accent_code_hint">#FF4A3D o 255, 74, 61</string>
     <string name="accent_name_hint">Nome (facoltativo)</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_dark">Scuro</string>
+    <string name="theme_light">Chiaro</string>
 </resources>

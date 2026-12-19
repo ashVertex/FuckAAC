@@ -22,6 +22,9 @@ import java.util.concurrent.TimeUnit
 
 const val TAG = "FuckAAC"
 
+/** Lo emite Bluetooth cada vez que cambia el códec, lo cambie quien lo cambie. API interna. */
+const val ACTION_CODEC_CHANGED = "android.bluetooth.a2dp.profile.action.CODEC_CONFIG_CHANGED"
+
 enum class Outcome { APPLIED, FELL_BACK, FAILED, NOT_LINKED }
 
 /** Lee y cambia el códec A2DP. Todo salvo [worker] y [isLinked] bloquea: úsalo desde [worker]. */

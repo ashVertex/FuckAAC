@@ -83,4 +83,7 @@
     <string name="accent_code">Farbcode</string>
     <string name="accent_code_hint">#FF4A3D oder 255, 74, 61</string>
     <string name="accent_name_hint">Name (optional)</string>
+    <string name="theme_title">Design</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="theme_light">Hell</string>
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Con el tema claro, los iconos de las barras del sistema van en oscuro. -->
+    <bool name="light_theme">false</bool>
+</resources>

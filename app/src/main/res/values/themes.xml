@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <!-- DayNight: los colores oscuros están en values y los claros en values-notnight. -->
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowLightStatusBar">@bool/light_theme</item>
+        <item name="android:windowLightNavigationBar">@bool/light_theme</item>
         <item name="android:windowBackground">@color/background</item>
         <item name="android:fontFamily">@font/grotesk</item>
         <item name="android:textColorPrimary">@color/text</item>

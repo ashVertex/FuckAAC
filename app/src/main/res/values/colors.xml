@@ -6,6 +6,8 @@
     <color name="outline">#2E2E34</color>
     <color name="text">#F2F2F4</color>
     <color name="text_muted">#9A9AA3</color>
+    <!-- Onda al tocar sobre el fondo. -->
+    <color name="ripple">#22FFFFFF</color>
     <!-- Colores de acento que se pueden elegir. -->
     <color name="accent_red">#FF4A3D</color>
     <color name="accent_red_glow">#33FF4A3D</color>

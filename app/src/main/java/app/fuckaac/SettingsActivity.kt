@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.bluetooth.BluetoothA2dp
+import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothClass
 import android.bluetooth.BluetoothCodecConfig
 import android.bluetooth.BluetoothDevice
@@ -94,11 +95,18 @@ class SettingsActivity : Activity() {
         val linked get() = association != null
     }
 
+    // Un cambio de códec llega a veces en varios avisos seguidos: se espera un poco y se refresca una vez.
+    private val delayedRefresh = Runnable { refresh() }
+
     private val bluetoothChanges = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = refresh()
+        override fun onReceive(context: Context, intent: Intent) {
+            devices.removeCallbacks(delayedRefresh)
+            devices.postDelayed(delayedRefresh, 300)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        DayNight.apply(this)
         Accent.apply(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.settings)
@@ -142,7 +150,12 @@ class SettingsActivity : Activity() {
         super.onStart()
         registerReceiver(
             bluetoothChanges,
-            IntentFilter(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED),
+            IntentFilter().apply {
+                addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED)
+                // También cuando el códec cambia por otro lado, como las opciones de desarrollador.
+                addAction(ACTION_CODEC_CHANGED)
+                addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
+            },
             RECEIVER_EXPORTED,
         )
     }
@@ -159,6 +172,7 @@ class SettingsActivity : Activity() {
     }
 
     override fun onStop() {
+        devices.removeCallbacks(delayedRefresh)
         unregisterReceiver(bluetoothChanges)
         super.onStop()
     }
@@ -489,6 +503,18 @@ class SettingsActivity : Activity() {
                 Settings.setNotifyNew(this@SettingsActivity, checked)
             }
         }
+        container.addView(
+            pickerRow(
+                R.string.theme_title,
+                getString(if (Settings.lightTheme(this)) R.string.theme_light else R.string.theme_dark),
+                listOf(0, 1),
+                { getString(if (it == 1) R.string.theme_light else R.string.theme_dark) },
+                enabled = true,
+            ) { choice ->
+                val light = choice == 1
+                if (light != Settings.lightTheme(this)) DayNight.set(this, light)
+            }
+        )
         container.addView(accentRow(notify))
         container.addView(notify)
     }
@@ -557,10 +583,11 @@ class SettingsActivity : Activity() {
                 }
             }
         }
+        // Siempre «Personalizado», aunque tenga nombre: así se ve que ahí se crea un color.
         val custom = Settings.customAccent(this)
-        val customName = Settings.customAccentName(this) ?: getString(R.string.accent_custom)
+        val customLabel = getString(R.string.accent_custom)
         sheet.addItem(
-            if (custom != null) swatch(custom, customName) else "○  $customName",
+            if (custom != null) swatch(custom, customLabel) else "○  $customLabel",
             selected = current == null,
         ) { showCustomAccent() }
         sheet.show()
@@ -590,6 +617,15 @@ class SettingsActivity : Activity() {
             setText(Settings.customAccentName(this@SettingsActivity).orEmpty())
         }
         val save = pillButton(getString(R.string.save), filled = true)
+        val picker = ColorPicker(this).apply { color = initial }
+        // Al arrastrar en el selector se escribe el código; al escribir, se mueve el selector.
+        var fromPicker = false
+        picker.onPick = { color ->
+            fromPicker = true
+            code.setText(Accent.hex(color))
+            code.setSelection(code.length())
+            fromPicker = false
+        }
         fun update() {
             val color = Accent.parse(code.text.toString())
             save.isEnabled = color != null
@@ -602,7 +638,10 @@ class SettingsActivity : Activity() {
         code.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
-            override fun afterTextChanged(s: Editable?) = update()
+            override fun afterTextChanged(s: Editable?) {
+                update()
+                if (!fromPicker) Accent.parse(code.text.toString())?.let { picker.color = it }
+            }
         })
         var saved = false
         fun save() {
@@ -634,13 +673,13 @@ class SettingsActivity : Activity() {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT,
             ).apply { topMargin = dp(top) }
         }
-        content.addView(codeRow, wide(12))
+        content.addView(picker, wide(12))
+        content.addView(codeRow, wide(20))
         content.addView(name, wide(12))
         content.addView(save, wide(16))
         update()
         sheet.padded(content)
         sheet.show()
-        sheet.showKeyboard(code)
     }
 
     /** Vibración: control deslizante de 0 (desactivada) a 100, con una prueba al soltar. */

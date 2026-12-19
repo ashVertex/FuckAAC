@@ -40,12 +40,34 @@ class MainActivity : Activity() {
 
     private var blocker: Blocker? = null
 
+    /** Perfil A2DP abierto mientras la pantalla está visible: dice qué hay conectado ahora mismo. */
+    private var a2dp: BluetoothA2dp? = null
+
+    private val profileListener = object : BluetoothProfile.ServiceListener {
+        override fun onServiceConnected(profile: Int, proxy: BluetoothProfile) {
+            a2dp = proxy as BluetoothA2dp
+            updateBlocker()
+        }
+
+        override fun onServiceDisconnected(profile: Int) {
+            a2dp = null
+        }
+    }
+
+    private val delayedCheck = Runnable { updateBlocker() }
+
     // Al conectar o desconectar unos auriculares, o al apagar Bluetooth, cambia si se puede encender.
     private val bluetoothChanges = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = updateBlocker()
+        override fun onReceive(context: Context, intent: Intent) {
+            updateBlocker()
+            // Por si Bluetooth aún no ha terminado de anotar el cambio, se vuelve a mirar en un momento.
+            power.removeCallbacks(delayedCheck)
+            power.postDelayed(delayedCheck, 1000)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        DayNight.apply(this)
         accent = Accent.apply(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.main)
@@ -84,11 +106,27 @@ class MainActivity : Activity() {
             },
             RECEIVER_EXPORTED,
         )
+        openProfile()
     }
 
     override fun onStop() {
         unregisterReceiver(bluetoothChanges)
+        power.removeCallbacks(delayedCheck)
+        closeProfile()
         super.onStop()
+    }
+
+    private fun openProfile() {
+        if (a2dp != null || !hasPermission()) return
+        getSystemService(BluetoothManager::class.java).adapter
+            ?.getProfileProxy(this, profileListener, BluetoothProfile.A2DP)
+    }
+
+    private fun closeProfile() {
+        val proxy = a2dp ?: return
+        a2dp = null
+        getSystemService(BluetoothManager::class.java).adapter
+            ?.closeProfileProxy(BluetoothProfile.A2DP, proxy)
     }
 
     private fun askPermission() =
@@ -105,6 +143,7 @@ class MainActivity : Activity() {
                     .setData(Uri.parse("package:$packageName"))
             )
         }
+        openProfile()
         updateBlocker()
     }
 
@@ -116,8 +155,10 @@ class MainActivity : Activity() {
     private fun currentBlocker(): Blocker? {
         if (!hasPermission()) return Blocker.PERMISSION
         val adapter = getSystemService(BluetoothManager::class.java).adapter
-        val connected = adapter?.isEnabled == true &&
-            adapter.getProfileConnectionState(BluetoothProfile.A2DP) == BluetoothAdapter.STATE_CONNECTED
+        if (adapter?.isEnabled != true) return Blocker.NO_DEVICE
+        // El perfil A2DP sabe al momento qué hay conectado; el estado del adaptador puede ir con retraso.
+        val connected = a2dp?.connectedDevices?.isNotEmpty()
+            ?: (adapter.getProfileConnectionState(BluetoothProfile.A2DP) == BluetoothAdapter.STATE_CONNECTED)
         return if (connected) null else Blocker.NO_DEVICE
     }
 
