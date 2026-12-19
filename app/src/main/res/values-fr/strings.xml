@@ -86,5 +86,5 @@
     <string name="theme_title">Thème</string>
     <string name="theme_dark">Sombre</string>
     <string name="theme_light">Clair</string>
-    <string name="hide_unsupported">Masquer les codecs non pris en charge par le téléphone</string>
+    <string name="hide_unsupported">Masquer les codecs non compatibles</string>
 </resources>

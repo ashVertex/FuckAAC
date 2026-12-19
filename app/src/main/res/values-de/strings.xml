@@ -86,5 +86,5 @@
     <string name="theme_title">Design</string>
     <string name="theme_dark">Dunkel</string>
     <string name="theme_light">Hell</string>
-    <string name="hide_unsupported">Codecs ausblenden, die das Handy nicht unterstützt</string>
+    <string name="hide_unsupported">Nicht kompatible Codecs ausblenden</string>
 </resources>

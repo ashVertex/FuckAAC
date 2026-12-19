@@ -281,7 +281,7 @@ object Settings {
         .putString(KEY_ACCENT, Accent.CUSTOM)
         .apply()
 
-    /** Ocultar de las listas los códecs que el móvil no admite. */
+    /** Ocultar de las listas los códecs que no admiten el móvil o los auriculares. */
     fun hideUnsupported(context: Context): Boolean =
         prefs(context).getBoolean(KEY_HIDE_UNSUPPORTED, false)
 

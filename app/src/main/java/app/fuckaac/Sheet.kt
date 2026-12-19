@@ -33,6 +33,10 @@ class Sheet(private val activity: Activity, title: String? = null) {
     /** Zona de la pantalla que se ve ahora: sin barras del sistema ni teclado. */
     private val visible = android.graphics.Rect()
 
+    /** Avisa al abrirse (true) y cerrarse (false) el teclado. */
+    var onKeyboard: (Boolean) -> Unit = {}
+    private var keyboardOpen = false
+
     /** Aquí se añade el contenido de la hoja. */
     val body = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
 
@@ -78,6 +82,11 @@ class Sheet(private val activity: Activity, title: String? = null) {
             if (bottom != visible.bottom) {
                 scroll.requestLayout()
                 revealFocus()
+            }
+            val open = panel.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == true
+            if (open != keyboardOpen) {
+                keyboardOpen = open
+                onKeyboard(open)
             }
         }
         // Al pasar de un campo a otro, el nuevo se desplaza hasta verse.

@@ -193,8 +193,8 @@ class SettingsActivity : Activity() {
                     getString(R.string.no_headphones)
                 else -> null
             }
-            // El elegido se queda aunque el móvil no lo admita, para que se vea qué está marcado.
-            if (hidden(codec, support?.phone) && codec != current) continue
+            // El elegido se queda aunque no se admita, para que se vea qué está marcado.
+            if (reason != null && Settings.hideUnsupported(this) && codec != current) continue
             // AAC, separado del resto y con su pregunta debajo.
             if (codec == aac) group.addView(divider())
             val detail = reason ?: if (codec == aac) getString(R.string.aac_really) else null
@@ -214,10 +214,6 @@ class SettingsActivity : Activity() {
         }
         showLdacSection(support)
     }
-
-    /** ¿Hay que ocultar [codec] porque el móvil no lo admite? Sin saber qué admite, nunca. */
-    private fun hidden(codec: Int, phone: Set<Int>?) =
-        Settings.hideUnsupported(this) && phone != null && codec !in phone
 
     /** Interruptor «Ocultar los códecs que no admite el móvil», debajo de la lista. */
     private fun buildHideSwitch(support: CodecSwitcher.Support?) {
@@ -696,6 +692,8 @@ class SettingsActivity : Activity() {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT,
             ).apply { topMargin = dp(top) }
         }
+        // Con el teclado abierto el selector se esconde: así los campos caben enteros encima.
+        sheet.onKeyboard = { open -> picker.visibility = if (open) View.GONE else View.VISIBLE }
         content.addView(picker, wide(12 - ColorPicker.INSET).apply {
             marginStart = -dp(ColorPicker.INSET)
             marginEnd = -dp(ColorPicker.INSET)
@@ -1000,13 +998,13 @@ class SettingsActivity : Activity() {
             )
             val extra = phone.orEmpty() - Settings.KNOWN_CODECS.toSet() - aac
             for (codec in Settings.KNOWN_CODECS + extra.sorted() + aac) {
-                if (hidden(codec, phone) && codec != ownCodec) continue
                 // Si nunca se ha conectado, no se sabe qué ofrece: se deja elegir todo lo del móvil.
                 val reason = when {
                     phone != null && codec !in phone -> getString(R.string.no_phone)
                     offered != null && codec !in offered -> getString(R.string.no_headphones)
                     else -> null
                 }
+                if (reason != null && Settings.hideUnsupported(this) && codec != ownCodec) continue
                 if (codec == aac) content.addView(divider())
                 val detail = reason ?: if (codec == aac) getString(R.string.aac_really) else null
                 content.addView(

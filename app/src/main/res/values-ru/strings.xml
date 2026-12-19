@@ -86,5 +86,5 @@
     <string name="theme_title">Тема</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_light">Светлая</string>
-    <string name="hide_unsupported">Скрыть кодеки, которые не поддерживает телефон</string>
+    <string name="hide_unsupported">Скрыть несовместимые кодеки</string>
 </resources>
