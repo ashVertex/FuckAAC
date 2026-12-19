@@ -24,6 +24,7 @@
     <img src="https://img.shields.io/badge/versi%C3%B3n-0.1-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="Versión 0.1" />
     <img src="https://img.shields.io/badge/Android-13%2B-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=android" alt="Android 13 o superior" />
     <img src="https://img.shields.io/badge/Kotlin-sin%20dependencias-FF4A3D?style=for-the-badge&labelColor=0E0E10&logo=kotlin" alt="Kotlin, sin dependencias" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-GPL--3.0-FF4A3D?style=for-the-badge&labelColor=0E0E10" alt="Licencia GPL-3.0" /></a>
     <br />
     <img src="https://img.shields.io/badge/anuncios-0-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="Sin anuncios" />
     <img src="https://img.shields.io/badge/rastreadores-0-F2F2F4?style=for-the-badge&labelColor=0E0E10" alt="Sin rastreadores" />
@@ -290,6 +291,17 @@ Android no ofrece una API pública para elegir el códec, así que FuckAAC usa l
 | Русский | [README.ru.md](docs/readme/README.ru.md) |
 
 La app usa el idioma del móvil. También puedes elegir otro solo para FuckAAC en **Ajustes de Android → Aplicaciones → FuckAAC → Idioma**.
+
+---
+
+## 📄 Licencia
+
+FuckAAC es software libre con licencia [GPL-3.0](LICENSE). Puedes usarlo, estudiarlo, modificarlo y compartirlo, también dentro de otros proyectos, con dos condiciones:
+
+- Mantener el aviso de copyright: `Copyright (C) 2026 ashVertex · https://github.com/ashVertex/FuckAAC`.
+- Publicar el código de tu versión con la misma licencia, GPL-3.0.
+
+Nadie puede coger FuckAAC, cerrarlo y venderlo como algo suyo.
 
 ---
 
