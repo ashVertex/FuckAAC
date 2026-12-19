@@ -185,6 +185,7 @@ class SettingsActivity : Activity() {
         val current = Settings.codec(this)
         val aac = BluetoothCodecConfig.SOURCE_CODEC_TYPE_AAC
         val extra = support?.phone.orEmpty() - Settings.KNOWN_CODECS.toSet() - aac
+        buildHideSwitch(support)
         for (codec in Settings.KNOWN_CODECS + extra.sorted() + aac) {
             val reason = when {
                 support?.phone != null && codec !in support.phone -> getString(R.string.no_phone)
@@ -192,6 +193,8 @@ class SettingsActivity : Activity() {
                     getString(R.string.no_headphones)
                 else -> null
             }
+            // El elegido se queda aunque el móvil no lo admita, para que se vea qué está marcado.
+            if (hidden(codec, support?.phone) && codec != current) continue
             // AAC, separado del resto y con su pregunta debajo.
             if (codec == aac) group.addView(divider())
             val detail = reason ?: if (codec == aac) getString(R.string.aac_really) else null
@@ -211,6 +214,38 @@ class SettingsActivity : Activity() {
         }
         showLdacSection(support)
     }
+
+    /** ¿Hay que ocultar [codec] porque el móvil no lo admite? Sin saber qué admite, nunca. */
+    private fun hidden(codec: Int, phone: Set<Int>?) =
+        Settings.hideUnsupported(this) && phone != null && codec !in phone
+
+    /** Interruptor «Ocultar los códecs que no admite el móvil», debajo de la lista. */
+    private fun buildHideSwitch(support: CodecSwitcher.Support?) {
+        val card = findViewById<LinearLayout>(R.id.hide_unsupported_card)
+        card.removeAllViews()
+        card.addView(
+            accentSwitch(getString(R.string.hide_unsupported), Settings.hideUnsupported(this)) { checked ->
+                Settings.setHideUnsupported(this, checked)
+                buildCodecList(support)
+            }
+        )
+    }
+
+    /** Interruptor con el color de acento. */
+    private fun accentSwitch(title: String, checked: Boolean, onChange: (Boolean) -> Unit) =
+        Switch(this).apply {
+            text = title
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+            setTextColor(getColor(R.color.text))
+            minHeight = dp(60)
+            isChecked = checked
+            val accent = Accent.color(this@SettingsActivity)
+            thumbTintList = Accent.checked(this@SettingsActivity, accent, getColor(R.color.text_muted))
+            trackTintList = Accent.checked(
+                this@SettingsActivity, accent and 0x00FFFFFF or 0x66000000, getColor(R.color.outline),
+            )
+            setOnCheckedChangeListener { _, value -> onChange(value) }
+        }
 
     /** Opción de una lista: título y, debajo, una línea más pequeña. Desactivada, sale en gris. */
     /** Línea fina que separa AAC del resto de códecs. */
@@ -488,20 +523,8 @@ class SettingsActivity : Activity() {
         val container = findViewById<LinearLayout>(R.id.app_settings)
         container.removeAllViews()
         buildHaptics(container)
-        val accent = Accent.color(this)
-        val notify = Switch(this).apply {
-            text = getString(R.string.notify_new)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-            setTextColor(getColor(R.color.text))
-            minHeight = dp(60)
-            isChecked = Settings.notifyNew(this@SettingsActivity)
-            thumbTintList = Accent.checked(this@SettingsActivity, accent, getColor(R.color.text_muted))
-            trackTintList = Accent.checked(
-                this@SettingsActivity, accent and 0x00FFFFFF or 0x66000000, getColor(R.color.outline),
-            )
-            setOnCheckedChangeListener { _, checked ->
-                Settings.setNotifyNew(this@SettingsActivity, checked)
-            }
+        val notify = accentSwitch(getString(R.string.notify_new), Settings.notifyNew(this)) { checked ->
+            Settings.setNotifyNew(this, checked)
         }
         container.addView(
             pickerRow(
@@ -977,6 +1000,7 @@ class SettingsActivity : Activity() {
             )
             val extra = phone.orEmpty() - Settings.KNOWN_CODECS.toSet() - aac
             for (codec in Settings.KNOWN_CODECS + extra.sorted() + aac) {
+                if (hidden(codec, phone) && codec != ownCodec) continue
                 // Si nunca se ha conectado, no se sabe qué ofrece: se deja elegir todo lo del móvil.
                 val reason = when {
                     phone != null && codec !in phone -> getString(R.string.no_phone)

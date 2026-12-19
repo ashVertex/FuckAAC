@@ -52,6 +52,11 @@
                 style="@style/Card" />
 
             <LinearLayout
+                android:id="@+id/hide_unsupported_card"
+                style="@style/Card"
+                android:layout_marginTop="12dp" />
+
+            <LinearLayout
                 android:id="@+id/ldac_section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

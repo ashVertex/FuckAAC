@@ -86,4 +86,5 @@
     <string name="theme_title">Tema</string>
     <string name="theme_dark">Escuro</string>
     <string name="theme_light">Claro</string>
+    <string name="hide_unsupported">Ocultar os codecs que o telemóvel não suporta</string>
 </resources>

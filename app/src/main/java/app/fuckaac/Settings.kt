@@ -135,6 +135,7 @@ object Settings {
     private const val KEY_ACCENT_CUSTOM_NAME = "accent_custom_name"
     private const val KEY_NOTIFY_NEW = "notify_new"
     private const val KEY_LIGHT = "light_theme"
+    private const val KEY_HIDE_UNSUPPORTED = "hide_unsupported"
     private const val KEY_DEVICE_CODEC = "device_codec_"
     private const val KEY_DEVICE_LDAC = "device_ldac_"
     private const val KEY_DEVICE_CODECS = "device_codecs_"
@@ -279,6 +280,13 @@ object Settings {
         .putString(KEY_ACCENT_CUSTOM_NAME, name?.trim()?.ifEmpty { null })
         .putString(KEY_ACCENT, Accent.CUSTOM)
         .apply()
+
+    /** Ocultar de las listas los códecs que el móvil no admite. */
+    fun hideUnsupported(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_HIDE_UNSUPPORTED, false)
+
+    fun setHideUnsupported(context: Context, value: Boolean) =
+        prefs(context).edit().putBoolean(KEY_HIDE_UNSUPPORTED, value).apply()
 
     /** Tema claro; por defecto, el oscuro. */
     fun lightTheme(context: Context): Boolean = prefs(context).getBoolean(KEY_LIGHT, false)

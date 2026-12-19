@@ -30,6 +30,9 @@ class Sheet(private val activity: Activity, title: String? = null) {
     private val panel = DragPanel()
     private val scroll = MaxHeightScrollView()
 
+    /** Zona de la pantalla que se ve ahora: sin barras del sistema ni teclado. */
+    private val visible = android.graphics.Rect()
+
     /** Aquí se añade el contenido de la hoja. */
     val body = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
 
@@ -69,6 +72,17 @@ class Sheet(private val activity: Activity, title: String? = null) {
             insets
         }
 
+        // Al abrir o cerrar el teclado cambia lo que se ve: se recalcula la altura máxima.
+        panel.viewTreeObserver.addOnGlobalLayoutListener {
+            val bottom = android.graphics.Rect().also { panel.getWindowVisibleDisplayFrame(it) }.bottom
+            if (bottom != visible.bottom) {
+                scroll.requestLayout()
+                revealFocus()
+            }
+        }
+        // Al pasar de un campo a otro, el nuevo se desplaza hasta verse.
+        panel.viewTreeObserver.addOnGlobalFocusChangeListener { _, _ -> revealFocus() }
+
         dialog.setContentView(panel)
         dialog.setCanceledOnTouchOutside(true)
         dialog.window?.apply {
@@ -91,6 +105,19 @@ class Sheet(private val activity: Activity, title: String? = null) {
                 .setInterpolator(DecelerateInterpolator(1.5f)).start()
         }
         return this
+    }
+
+    /** Desplaza el contenido hasta que el campo con el cursor se vea entero, sobre el teclado. */
+    private fun revealFocus() {
+        scroll.post {
+            val field = panel.findFocus() ?: return@post
+            if (field !is android.widget.EditText) return@post
+            val rect = android.graphics.Rect()
+            field.getDrawingRect(rect)
+            body.offsetDescendantRectToMyCoords(field, rect)
+            rect.inset(0, -dp(32))
+            scroll.requestChildRectangleOnScreen(body, rect, false)
+        }
     }
 
     /** Pone el cursor en [field] y abre el teclado en cuanto la hoja está en pantalla. */
@@ -133,10 +160,20 @@ class Sheet(private val activity: Activity, title: String? = null) {
 
     private fun dp(value: Int) = (value * activity.resources.displayMetrics.density).toInt()
 
+    private companion object {
+        /** Alto aproximado de la rayita de arriba y el título, que no se desplazan. */
+        const val CHROME = 100
+    }
+
     /** Limita la altura para que la hoja nunca tape toda la pantalla. */
     private inner class MaxHeightScrollView : ScrollView(activity) {
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-            val max = (resources.displayMetrics.heightPixels * 0.75f).toInt()
+            val screen = resources.displayMetrics.heightPixels
+            // Con el teclado abierto, el contenido se limita a lo que cabe entre la barra de estado
+            // y el teclado (menos la rayita y el título), y se desplaza dentro.
+            getWindowVisibleDisplayFrame(visible)
+            val free = visible.height() - dp(16) - dp(CHROME)
+            val max = minOf((screen * 0.75f).toInt(), free).coerceAtLeast(dp(120))
             super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST))
         }
     }

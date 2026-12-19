@@ -48,7 +48,7 @@
 
 **FuckAAC** fait une seule chose, et la fait bien. Ce n’est ni un égaliseur ni un panneau rempli d’options : c’est un bouton. On l’active, on choisit le codec une fois et l’appli s’occupe du reste : elle agit seule à chaque connexion de vos écouteurs, même fermée.
 
-FuckAAC est né d’un besoin : trouver une alternative simple et efficace à AAC, le codec qu’Android choisit **toujours** par défaut. Il m’a posé des problèmes sur toutes les enceintes et tous les écouteurs Bluetooth que j’ai eus : artefacts, compression forte dans les aigus et un son qui finit par ressembler à un MP3 à 128 kbit/s.
+FuckAAC est né d’un besoin : trouver une alternative simple et efficace à AAC, le codec qu’Android choisit **toujours** par défaut, même si vous le changez dans les options pour les développeurs (à chaque déconnexion et reconnexion de l’appareil Bluetooth, il revient à AAC). Il m’a posé des problèmes sur toutes les enceintes et tous les écouteurs Bluetooth que j’ai eus : artefacts, compression forte dans les aigus et un son qui finit par ressembler à un MP3 à 128 kbit/s.
 
 Elle est **simple**, parce que l’essentiel tient sur un seul écran : un grand bouton, un message clair et, si vous en voulez plus, des réglages rangés en cartes. Elle a un **design moderne** : thème sombre pensé pour le téléphone, police Space Grotesk, animations qui accompagnent chaque toucher, retour haptique, panneaux qui se ferment d’un glissement et sept couleurs d’accent ou une personnalisée. Et elle **fait ce qu’elle promet** : après avoir demandé le changement, elle vérifie que le codec a réellement été appliqué ; si les écouteurs le refusent, elle revient à SBC et prévient au lieu d’échouer en silence.
 

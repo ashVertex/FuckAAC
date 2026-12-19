@@ -48,7 +48,7 @@
 
 **FuckAAC** fa una cosa sola e la fa bene. Non è un equalizzatore né un pannello pieno di opzioni: è un pulsante. Si attiva, si sceglie il codec una volta e l’app pensa al resto: agisce da sola ogni volta che colleghi gli auricolari, anche quando è chiusa.
 
-FuckAAC è nata da un’esigenza: trovare un’alternativa semplice ed efficace ad AAC, il codec che Android sceglie **sempre** per impostazione predefinita. Mi ha dato problemi con tutti gli altoparlanti e le cuffie Bluetooth che ho avuto: artefatti, compressione elevata sugli acuti e un suono che finisce per sembrare un MP3 a 128 kbps.
+FuckAAC è nata da un’esigenza: trovare un’alternativa semplice ed efficace ad AAC, il codec che Android sceglie **sempre** per impostazione predefinita, anche se lo cambi dalle opzioni sviluppatore (a ogni disconnessione e riconnessione del dispositivo Bluetooth torna ad AAC). Mi ha dato problemi con tutti gli altoparlanti e le cuffie Bluetooth che ho avuto: artefatti, compressione elevata sugli acuti e un suono che finisce per sembrare un MP3 a 128 kbps.
 
 È **semplice**, perché l’essenziale sta in una schermata: un grande pulsante, un messaggio chiaro e, se vuoi di più, impostazioni ordinate in schede. Ha un **design moderno**: tema scuro pensato per il telefono, carattere Space Grotesk, animazioni che accompagnano ogni tocco, risposta aptica, pannelli che si chiudono scorrendo e sette colori di accento o uno personalizzato. E **fa quello che promette**: dopo aver chiesto il cambio, controlla che il codec sia stato applicato davvero; se gli auricolari non lo accettano, torna a SBC e avvisa invece di fallire in silenzio.
 
